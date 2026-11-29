@@ -1,0 +1,1919 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PLATINUM (Pt - 78) — Xúc Tác Điện Hóa, Trơ Hóa Học &amp; Ứng Dụng</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            950: '#020617',
+                        },
+                        pt78: {
+                            cobalt: '#38bdf8',
+                            indigo: '#818cf8',
+                            amber: '#f59e0b',
+                            gold: '#fbbf24',
+                        }
+                    },
+                    boxShadow: {
+                        'pt78-cat': '0 0 28px rgba(56, 189, 248, 0.34), 0 0 56px rgba(129, 140, 248, 0.16)',
+                        'pt78-noble': '0 0 28px rgba(245, 158, 11, 0.32), 0 0 56px rgba(56, 189, 248, 0.16)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Lưới tọa độ khoa học mờ trên nền slate-950 */
+        .scientific-grid {
+            background-color: #020617;
+            background-image:
+                linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(129, 140, 248, 0.045) 1px, transparent 1px);
+            background-size: 36px 36px;
+        }
+
+        /* Thẻ kính mờ chuẩn phòng thí nghiệm hiện đại */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+    </style>
+</head>
+<body class="scientific-grid text-slate-200 font-sans antialiased selection:bg-sky-500/30 selection:text-sky-200 overflow-x-hidden">
+
+    <!-- Ánh sáng nền xanh coban-chàm xúc tác & hổ phách-vàng kim loại quý / trơ hóa học -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute -top-44 -left-44 w-[32rem] h-[32rem] bg-sky-500/14 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/3 -right-44 w-[36rem] h-[36rem] bg-indigo-500/12 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-1/4 w-[28rem] h-[28rem] bg-amber-500/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- 1. THANH ĐIỀU HƯỚNG DÍNH PHÍA TRÊN -->
+    <nav class="sticky top-0 z-50 backdrop-blur-xl bg-slate-950/85 border-b border-sky-500/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 gap-3">
+                <!-- Huy hiệu thương hiệu Pt-78 · PLATINUM -->
+                <a href="#overview" class="flex items-center gap-3 group flex-shrink-0">
+                    <span class="px-2.5 h-9 rounded-xl bg-gradient-to-br from-sky-400 via-indigo-400 to-amber-400 flex items-center justify-center text-slate-950 font-mono font-extrabold text-sm shadow-pt78-cat group-hover:scale-105 transition-transform">
+                        78 Pt
+                    </span>
+                    <div class="flex flex-col">
+                        <span class="font-bold tracking-wider text-white text-sm sm:text-base leading-none">
+                            Pt-78 · PLATINUM
+                        </span>
+                        <span class="text-[10px] font-mono text-sky-300 tracking-widest mt-0.5">
+                            Z = 78 • ~195,084 u • [Xe] 4f¹⁴ 5d⁹ 6s¹ • ¹⁹⁵Pt (~33,83%)
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Các liên kết cuộn mượt -->
+                <div class="hidden md:flex items-center space-x-5 text-sm font-medium text-slate-300">
+                    <a href="#overview" class="hover:text-sky-300 transition-colors">Tổng quan</a>
+                    <a href="#atom" class="hover:text-indigo-300 transition-colors">Mô hình nguyên tử</a>
+                    <a href="#properties" class="hover:text-sky-300 transition-colors">Tính chất &amp; Phổ</a>
+                    <a href="#lab" class="px-3.5 py-1.5 rounded-xl bg-sky-500/15 border border-sky-400/40 text-sky-200 hover:bg-sky-500/25 hover:shadow-pt78-cat transition-all flex items-center gap-1.5">
+                        <i data-lucide="flask-conical" class="w-4 h-4 text-sky-300"></i> Phòng thí nghiệm
+                    </a>
+                    <a href="#applications" class="hover:text-amber-300 transition-colors">Ứng dụng &amp; Trắc nghiệm</a>
+                </div>
+
+                <!-- Nút nhảy nhanh vào phòng thí nghiệm trên thiết bị di động -->
+                <div class="md:hidden">
+                    <a href="#lab" class="px-3 py-1.5 rounded-lg bg-sky-500/15 border border-sky-400/40 text-sky-200 text-xs font-mono">
+                        Phòng thí nghiệm
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 2. HERO SECTION & THẺ Ô NGUYÊN TỐ TUẦN HOÀN TƯƠNG TÁC Pt - 78 (#overview) -->
+    <header id="overview" class="relative z-10 pt-10 pb-16 sm:pt-16 sm:pb-24 border-b border-slate-800/80 scroll-mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+                <!-- Cột nội dung giới thiệu & lưới 6 chỉ số chuẩn của Platinum -->
+                <div class="lg:col-span-8 space-y-6">
+                    <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full glass-card border border-sky-500/35 text-xs font-mono">
+                        <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+                        <span class="text-sky-300">Kim loại chuyển tiếp · Nhóm 10 · Chu kỳ 6</span>
+                        <span class="text-slate-600">•</span>
+                        <span class="text-amber-300">TRƠ HÓA HỌC CAO &amp; XÚC TÁC ĐIỆN HÓA</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+                        <span class="bg-clip-text text-transparent bg-gradient-to-r from-sky-300 via-indigo-200 to-amber-300">
+                            Platinum / Bạch Kim (Pt)
+                        </span>
+                        <span class="block text-xl sm:text-3xl lg:text-4xl font-semibold text-slate-300 mt-2">
+                            Xúc tác điện hóa &amp; khí xả, độ trơ hóa học cao và chịu nhiệt ~1.768,3 °C
+                        </span>
+                    </h1>
+
+                    <p class="text-slate-300/90 text-base sm:text-lg max-w-2xl leading-relaxed">
+                        Bạch kim (số hiệu nguyên tử <span class="font-mono text-sky-300 font-semibold">Z = 78</span>, khối lượng nguyên tử chuẩn <span class="font-mono text-white font-semibold">~195,084 u</span>, cấu hình electron <span class="font-mono text-sky-300 font-semibold">[Xe] 4f¹⁴ 5d⁹ 6s¹</span>) thuộc <strong class="text-sky-300">Nhóm 10, Chu kỳ 6</strong> với <strong class="text-sky-300">khối lượng riêng ~21,45 g/cm³</strong>, <strong class="text-amber-300">điểm nóng chảy ~1.768,3 °C</strong>, <strong class="text-indigo-300">điểm sôi ~3.825 °C</strong>, cùng đồng vị hạt nhân <span class="font-mono text-white">¹⁹⁵Pt (~33,83%)</span> nổi bật trong cộng hưởng từ hạt nhân (NMR) và hóa học phối trí.
+                    </p>
+
+                    <!-- Nút hành động -->
+                    <div class="flex flex-wrap gap-4 pt-1">
+                        <a href="#lab" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-sky-400 via-indigo-300 to-amber-300 text-slate-950 font-bold text-sm sm:text-base shadow-pt78-cat hover:scale-[1.02] transition-all flex items-center gap-2">
+                            <i data-lucide="flask-conical" class="w-4 h-4"></i> Mở Phòng Thí Nghiệm Pt - 78
+                        </a>
+                        <a href="#atom" class="px-6 py-3.5 rounded-xl glass-card border border-indigo-400/40 hover:border-indigo-400 text-indigo-200 font-semibold text-sm sm:text-base transition-all flex items-center gap-2">
+                            <i data-lucide="atom" class="w-4 h-4 text-indigo-400"></i> Mô Hình Nguyên Tử ¹⁹⁵Pt
+                        </a>
+                    </div>
+
+                    <!-- Lưới 6 chỉ số chuẩn của Platinum -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 pt-4">
+                        <div class="p-3 rounded-2xl glass-card border border-slate-800 hover:border-sky-400/40 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Số hiệu &amp; Khối lượng</div>
+                            <div class="text-xs sm:text-sm font-mono font-extrabold text-sky-300 mt-1.5">Z = 78 · ~195,084 u</div>
+                            <div class="text-[10px] text-slate-400 mt-0.5">Nhóm 10 · Chu kỳ 6</div>
+                        </div>
+                        <div class="p-3 rounded-2xl glass-card border border-slate-800 hover:border-indigo-400/40 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Cấu hình electron</div>
+                            <div class="text-[11px] font-mono font-extrabold text-indigo-300 mt-1.5">[Xe] 4f¹⁴ 5d⁹ 6s¹</div>
+                            <div class="text-[10px] text-slate-400 mt-0.5">K:2 L:8 M:18 N:32 O:17 P:1</div>
+                        </div>
+                        <div class="p-3 rounded-2xl glass-card border border-slate-800 hover:border-sky-400/40 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Khối lượng riêng</div>
+                            <div class="text-xs sm:text-sm font-mono font-extrabold text-sky-300 mt-1.5">~21,45 g/cm³</div>
+                            <div class="text-[10px] text-sky-200/80 mt-0.5">Mạng lập phương tâm mặt</div>
+                        </div>
+                        <div class="p-3 rounded-2xl glass-card border border-slate-800 hover:border-amber-400/40 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Nóng chảy / Sôi</div>
+                            <div class="text-[11px] font-mono font-extrabold text-amber-300 mt-1.5">~1.768,3 / ~3.825 °C</div>
+                            <div class="text-[10px] text-amber-200/80 mt-0.5">Bền nhiệt &amp; oxi hóa</div>
+                        </div>
+                        <div class="p-3 rounded-2xl glass-card border border-slate-800 hover:border-indigo-400/40 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Đồng vị đặc trưng</div>
+                            <div class="text-xs sm:text-sm font-mono font-extrabold text-white mt-1.5">¹⁹⁵Pt (~33,83%)</div>
+                            <div class="text-[10px] text-indigo-300 mt-0.5">Spin hạt nhân I = 1/2</div>
+                        </div>
+                        <div class="p-3 rounded-2xl glass-card border border-slate-800 hover:border-amber-400/40 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Trạng thái oxi hóa</div>
+                            <div class="text-xs sm:text-sm font-mono font-extrabold text-amber-300 mt-1.5">Pt⁰ · Pt²⁺ · Pt⁴⁺</div>
+                            <div class="text-[10px] text-amber-200/80 mt-0.5">Xúc tác &amp; phối trí</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thẻ ô nguyên tố tuần hoàn tương tác Pt - 78 (Chế độ A & Chế độ B) -->
+                <div class="lg:col-span-4 flex justify-center lg:justify-end">
+                    <div id="pt78PeriodicCard" role="button" tabindex="0"
+                        title="Nhấp để chuyển đổi giữa Chế độ A: Xúc tác & Điện hóa và Chế độ B: Đồng vị ¹⁹⁵Pt & Hóa trị"
+                        class="relative cursor-pointer select-none w-72 sm:w-80 p-6 rounded-3xl glass-card border-2 border-sky-400/65 shadow-pt78-cat transition-all duration-500 hover:scale-[1.02]">
+
+                        <div class="flex justify-between items-start">
+                            <span id="cardZ78" class="font-mono text-4xl font-extrabold text-sky-300 transition-colors">78</span>
+                            <div class="text-right">
+                                <span id="cardModeBadge78" class="inline-block px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-200 font-mono text-[11px] border border-sky-400/40 transition-all">
+                                    Chế độ A: Xúc tác &amp; Điện hóa
+                                </span>
+                                <div class="text-xs font-mono text-slate-400 mt-1.5">2, 8, 18, 32, 17, 1 • Nhóm 10 CK 6</div>
+                            </div>
+                        </div>
+
+                        <div class="my-6 text-center">
+                            <div id="cardSymbolPt78" class="text-8xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-sky-200 to-indigo-300 drop-shadow-[0_0_20px_rgba(56,189,248,0.65)] transition-all duration-500">
+                                Pt
+                            </div>
+                            <div class="text-xl font-bold tracking-widest text-white uppercase mt-2">
+                                Platinum / Bạch Kim
+                            </div>
+                            <div id="cardSub78" class="text-xs font-mono text-sky-300 mt-1.5">
+                                Pt⁰ ([Xe] 4f¹⁴ 5d⁹ 6s¹) • ~21,45 g/cm³ • ~1.768,3 °C
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-800 flex justify-between items-center font-mono text-xs">
+                            <div>
+                                <span class="text-slate-400 block text-[10px]">Khối lượng nguyên tử</span>
+                                <span class="text-white font-bold text-sm">~195,084 u</span>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-slate-400 block text-[10px]">Trọng tâm chế độ</span>
+                                <span id="cardMeta78" class="text-sky-300 font-bold text-sm">ORR / HOR / CO–NOx</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-3 text-center text-[11px] font-mono text-slate-400">
+                            <i data-lucide="repeat" class="w-3.5 h-3.5 inline mr-1 text-sky-400"></i> Nhấp thẻ để đổi Chế độ A (Xúc tác &amp; Điện hóa) / Chế độ B (Đồng vị ¹⁹⁵Pt &amp; Hóa trị)
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- NỘI DUNG CHÍNH -->
+    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-24">
+
+        <!-- 3. MÔ HÌNH NGUYÊN TỬ ¹⁹⁵Pt TƯƠNG TÁC (#atom) -->
+        <section id="atom" class="scroll-mt-20">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white flex items-center gap-3">
+                        <span class="w-2 h-8 rounded-full bg-gradient-to-b from-sky-400 to-amber-400 shadow-pt78-cat"></span>
+                        Mô Hình Nguyên Tử Bạch Kim-195 (¹⁹⁵Pt) Tương Tác
+                    </h2>
+                    <p class="text-slate-400 text-sm sm:text-base mt-1">
+                        Mô phỏng hạt nhân đồng vị <span class="text-sky-300 font-mono">¹⁹⁵Pt (~33,83%)</span> gồm <span class="text-sky-400 font-mono">78 proton</span> và <span class="text-slate-200 font-mono">117 neutron</span> dao động nhiệt nhẹ tại tâm, bao quanh bởi <span class="text-amber-300 font-mono">78 electron</span> trên 6 lớp vỏ (<span class="font-mono text-white">K:2, L:8, M:18, N:32, O:17, P:1</span>), làm nổi bật phân lớp hóa trị <span class="font-mono text-sky-300">5d⁹</span> và <span class="font-mono text-amber-300">6s¹</span> nằm ngoài phân lớp <span class="font-mono text-indigo-300">4f¹⁴</span> bão hòa.
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3 text-xs font-mono text-slate-300 glass-card px-3.5 py-2 rounded-xl border border-slate-800">
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-400 inline-block"></span> Proton (78)</span>
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-slate-200 inline-block"></span> Neutron (117)</span>
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block shadow-[0_0_8px_#fbbf24]"></span> Hóa trị 5d⁹ &amp; 6s¹</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 glass-card border border-slate-800 rounded-3xl p-4 sm:p-6">
+                <!-- Khung Canvas Nguyên tử Pt-195 -->
+                <div class="lg:col-span-7 relative rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden flex items-center justify-center min-h-[430px] sm:min-h-[520px]" id="pt78-atom-wrapper">
+                    <canvas id="pt78AtomCanvas" class="w-full h-full block"></canvas>
+
+                    <!-- HUD thông tin nguyên tử -->
+                    <div class="absolute top-3 left-3 pointer-events-none font-mono text-[11px] sm:text-xs bg-slate-950/85 backdrop-blur-md px-3.5 py-2 rounded-xl border border-slate-800 space-y-0.5 max-w-[92%]">
+                        <div class="text-slate-300">HẠT NHÂN: <span class="text-sky-300">¹⁹⁵Pt (78p + 117n) • ~33,83%</span></div>
+                        <div id="pt78ValenceHud" class="text-amber-300">HÓA TRỊ 5d⁹ &amp; 6s¹ (NGOÀI 4f¹⁴) • HIỆU ỨNG XÚC TÁC, PHOTON &amp; HÓA TRỊ: BẬT</div>
+                    </div>
+                </div>
+
+                <!-- Bảng điều khiển & bảng tra cứu từng lớp vỏ (nhấp để chọn) -->
+                <div class="lg:col-span-5 flex flex-col justify-between space-y-4 bg-slate-900/90 p-5 rounded-2xl border border-slate-800">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+                            <h3 class="font-bold text-white text-base sm:text-lg flex items-center gap-2">
+                                <i data-lucide="sliders" class="w-4 h-4 text-sky-400"></i> Điều Khiển Nguyên Tử ¹⁹⁵Pt
+                            </h3>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" id="pt78BurstBtn" title="Phát bùng nổ photon &amp; xúc tác"
+                                    class="px-2.5 py-1.5 rounded-xl bg-amber-500/20 border border-amber-400/45 text-amber-200 font-mono text-xs font-bold hover:bg-amber-500/30 transition-all flex items-center gap-1 cursor-pointer">
+                                    <i data-lucide="zap" class="w-3.5 h-3.5 text-amber-300"></i>
+                                    <span>Xung photon &amp; xúc tác</span>
+                                </button>
+                                <button type="button" id="pt78PlayPauseBtn"
+                                    class="px-3 py-1.5 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-200 font-mono text-xs font-bold hover:bg-sky-500/30 transition-all flex items-center gap-1.5 cursor-pointer">
+                                    <i id="pt78PlayPauseIcon" data-lucide="pause" class="w-3.5 h-3.5"></i>
+                                    <span id="pt78PlayPauseText">Tạm dừng</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Thanh trượt tốc độ quay -->
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <label for="pt78SpeedSlider" class="text-slate-300 font-medium">Tốc độ quay electron</label>
+                                <span id="pt78SpeedValue" class="font-mono text-sky-400 font-bold">1.0x</span>
+                            </div>
+                            <input type="range" id="pt78SpeedSlider" min="0.1" max="3" step="0.1" value="1"
+                                class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-sky-400">
+                        </div>
+
+                        <!-- Bật/tắt Đường quỹ đạo -->
+                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+                            <div>
+                                <div class="text-xs sm:text-sm font-semibold text-white">Đường quỹ đạo</div>
+                                <div class="text-[11px] text-slate-400">6 lớp vỏ K → P</div>
+                            </div>
+                            <button type="button" id="togglePt78OrbitsBtn" aria-pressed="true"
+                                class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-sky-400 transition-colors duration-200">
+                                <span id="togglePt78OrbitsKnob" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-slate-950 shadow transition duration-200 translate-x-5"></span>
+                            </button>
+                        </div>
+
+                        <!-- Bật/tắt Hiệu ứng xúc tác, photon & hóa trị -->
+                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950 border border-amber-500/30">
+                            <div>
+                                <div class="text-xs sm:text-sm font-semibold text-white">Hiệu ứng xúc tác, photon &amp; hóa trị</div>
+                                <div class="text-[11px] text-slate-400">Làm nổi bật 5d⁹ &amp; 6s¹ ngoài 4f¹⁴</div>
+                            </div>
+                            <button type="button" id="togglePt78ValenceBtn" aria-pressed="true"
+                                class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-amber-400 transition-colors duration-200">
+                                <span id="togglePt78ValenceKnob" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-slate-950 shadow transition duration-200 translate-x-5"></span>
+                            </button>
+                        </div>
+
+                        <!-- Chuyển đổi phép chiếu 2D / 3D -->
+                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+                            <div>
+                                <div class="text-xs sm:text-sm font-semibold text-white">Phép chiếu 2D / 3D</div>
+                                <div class="text-[11px] text-slate-400">Chuyển đổi quỹ đạo phẳng hoặc 3D</div>
+                            </div>
+                            <button type="button" id="togglePt783DBtn"
+                                class="px-3 py-1 rounded-lg bg-indigo-500/20 border border-indigo-400/40 text-indigo-200 font-mono text-xs font-bold hover:bg-indigo-500/30 transition-all cursor-pointer">
+                                Phép chiếu: 3D
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Bảng kiểm tra từng lớp vỏ (nhấp để chọn) -->
+                    <div class="p-3.5 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-2.5">
+                        <div class="flex justify-between items-center text-xs font-mono">
+                            <span class="text-slate-400 uppercase">Bảng lớp vỏ (nhấp để chọn)</span>
+                            <span class="text-amber-300 font-bold">4f¹⁴ 5d⁹ 6s¹ • 78 e⁻</span>
+                        </div>
+                        <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5 text-center font-mono">
+                            <button type="button" data-pt-shell="K"
+                                class="pt-shell-btn p-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-sky-400/60 transition-all cursor-pointer">
+                                <div class="text-[9px] text-slate-400">K (n=1)</div>
+                                <div class="text-xs font-bold text-white">2</div>
+                            </button>
+                            <button type="button" data-pt-shell="L"
+                                class="pt-shell-btn p-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-sky-400/60 transition-all cursor-pointer">
+                                <div class="text-[9px] text-slate-400">L (n=2)</div>
+                                <div class="text-xs font-bold text-white">8</div>
+                            </button>
+                            <button type="button" data-pt-shell="M"
+                                class="pt-shell-btn p-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-sky-400/60 transition-all cursor-pointer">
+                                <div class="text-[9px] text-slate-400">M (n=3)</div>
+                                <div class="text-xs font-bold text-white">18</div>
+                            </button>
+                            <button type="button" data-pt-shell="N"
+                                class="pt-shell-btn p-1.5 rounded-lg bg-indigo-950/60 border border-indigo-400/50 hover:border-indigo-300 transition-all cursor-pointer">
+                                <div class="text-[9px] text-indigo-300">N (4f¹⁴)</div>
+                                <div class="text-xs font-bold text-indigo-200">32</div>
+                            </button>
+                            <button type="button" data-pt-shell="O"
+                                class="pt-shell-btn p-1.5 rounded-lg bg-sky-950/85 border-2 border-sky-400 transition-all cursor-pointer">
+                                <div class="text-[9px] text-sky-300">O (5d⁹)</div>
+                                <div class="text-xs font-bold text-sky-200">17</div>
+                            </button>
+                            <button type="button" data-pt-shell="P"
+                                class="pt-shell-btn p-1.5 rounded-lg bg-amber-950/60 border border-amber-400/50 hover:border-amber-300 transition-all cursor-pointer">
+                                <div class="text-[9px] text-amber-300">P (6s¹)</div>
+                                <div class="text-xs font-bold text-amber-200">1</div>
+                            </button>
+                        </div>
+                        <div id="pt78ShellDetail" class="text-[11px] text-slate-300 font-sans pt-1 bg-slate-900/70 p-2.5 rounded-xl border border-slate-800/80">
+                            <strong class="text-sky-300 font-mono">Lớp O (n=5 • 17 e⁻ — 5s² 5p⁶ 5d⁹):</strong> Phân lớp <span class="font-mono text-sky-300">5d⁹</span> cùng electron <span class="font-mono text-amber-300">6s¹</span> ở lớp ngoài cùng tạo cấu trúc điện tử đặc trưng giúp Pt có hoạt tính xúc tác mạnh và dễ hình thành phức vuông phẳng <span class="font-mono text-indigo-300">Pt²⁺ (d⁸)</span> cũng như hợp chất <span class="font-mono text-amber-300">Pt⁴⁺ (d⁶)</span>.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. LỊCH SỬ PHÁT HIỆN (1735–1748 & 1752), TRẠNG THÁI OXI HÓA & BIỂU ĐỒ PHỔ / QUANG HỌC (200–800 nm) (#properties) -->
+        <section id="properties" class="scroll-mt-20 space-y-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Lịch sử phát hiện: 1735–1748 Antonio de Ulloa & "platina", Henrik Scheffer 1752 -->
+                <div class="lg:col-span-6 rounded-3xl glass-card border border-slate-800 hover:border-sky-400/40 p-6 sm:p-7 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-11 h-11 rounded-2xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400">
+                                <i data-lucide="compass" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-xl sm:text-2xl font-bold text-white">Lịch Sử Phát Hiện (1735–1748 &amp; 1752): Ulloa &amp; Scheffer</h2>
+                                <p class="text-xs font-mono text-slate-400">Nam Mỹ (1735–1748) • Antonio de Ulloa • *Platina* • Henrik Scheffer (1752)</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3.5 text-sm text-slate-300 leading-relaxed">
+                            <p>
+                                Trong chuyến khảo sát khoa học ở Nam Mỹ giai đoạn <strong class="text-sky-300">1735–1748</strong>, nhà khoa học Tây Ban Nha <strong class="text-white">Antonio de Ulloa</strong> đã ghi nhận một kim loại trắng xám nặng có điểm nóng chảy cực cao, được gọi là <strong class="text-amber-300"><em>platina</em></strong> (tiếng Tây Ban Nha, mang nghĩa "bạc nhỏ").
+                            </p>
+                            <p>
+                                Đến năm <strong class="text-sky-300">1752</strong>, nhà hóa học Thụy Điển <strong class="text-indigo-300">Henrik Scheffer</strong> đã nghiên cứu và xác nhận bản chất riêng biệt của bạch kim như một kim loại quý hiếm với tính trơ hóa học nổi bật và khả năng chịu nhiệt độ cao.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 p-3.5 rounded-2xl bg-sky-950/35 border border-sky-400/25 text-xs text-sky-200 flex items-center gap-2.5">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-sky-300 flex-shrink-0"></i>
+                        <span><strong>Antonio de Ulloa (1735–1748) &amp; Henrik Scheffer (1752):</strong> Ghi nhận <em>platina</em> từ Nam Mỹ và xác nhận đặc tính kim loại quý trơ hóa học, chịu nhiệt cao.</span>
+                    </div>
+                </div>
+
+                <!-- Bảng tính chất & đồng vị tiêu biểu -->
+                <div class="lg:col-span-6 rounded-3xl glass-card border border-slate-800 hover:border-indigo-400/40 p-6 sm:p-7 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-11 h-11 rounded-2xl bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center text-indigo-400">
+                                <i data-lucide="layers" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-xl sm:text-2xl font-bold text-white">Tính Chất Vật Lý, Hóa Học &amp; Đồng Vị</h2>
+                                <p class="text-xs font-mono text-slate-400">Kim loại chuyển tiếp · Nhóm 10 · Chu kỳ 6 • Mạng lập phương tâm mặt (FCC)</p>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-2.5 text-sm">
+                            <li class="flex justify-between py-2 border-b border-slate-800/80">
+                                <span class="text-slate-400">Số hiệu nguyên tử &amp; Khối lượng nguyên tử</span>
+                                <span class="font-mono font-bold text-sky-300">Z = 78 • ~195,084 u</span>
+                            </li>
+                            <li class="flex justify-between py-2 border-b border-slate-800/80">
+                                <span class="text-slate-400">Cấu hình electron</span>
+                                <span class="font-mono font-bold text-indigo-300">[Xe] 4f¹⁴ 5d⁹ 6s¹ (2,8,18,32,17,1)</span>
+                            </li>
+                            <li class="flex justify-between py-2 border-b border-slate-800/80">
+                                <span class="text-slate-400">Khối lượng riêng • Nóng chảy / Sôi</span>
+                                <span class="font-mono font-bold text-amber-300">~21,45 g/cm³ • ~1.768,3 / ~3.825 °C</span>
+                            </li>
+                            <li class="flex justify-between py-2 border-b border-slate-800/80">
+                                <span class="text-slate-400">Đồng vị hạt nhân đặc trưng</span>
+                                <span class="font-mono font-bold text-white">¹⁹⁵Pt (~33,83%, spin I = 1/2)</span>
+                            </li>
+                            <li class="flex justify-between py-2">
+                                <span class="text-slate-400">Trạng thái oxi hóa tiêu biểu</span>
+                                <span class="font-semibold text-slate-200 text-right">Pt⁰ (5d⁹ 6s¹), Pt²⁺ (5d⁸ vuông phẳng), Pt⁴⁺ (5d⁶ bát diện / PtO₂)</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-5 pt-3 border-t border-slate-800 text-xs text-slate-400 flex items-center justify-between font-mono">
+                        <span>Nhóm 10 · Chu kỳ 6 • FCC</span>
+                        <span class="text-sky-300">Dải phổ khảo sát: 200 – 800 nm</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ba thẻ trạng thái oxi hóa (Pt⁰, Pt²⁺, Pt⁴⁺) & Biểu đồ phổ / quang học tương tác (200–800 nm) -->
+            <div class="rounded-3xl glass-card border border-sky-500/30 p-6 sm:p-8 shadow-pt78-cat space-y-8">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-wider text-sky-400">Trạng thái oxi hóa • Đáp ứng phổ UV–Khả kiến–NIR (200–800 nm)</span>
+                        <h3 class="text-xl sm:text-2xl font-bold text-white mt-0.5">
+                            Pt⁰ ([Xe] 4f¹⁴ 5d⁹ 6s¹), Pt²⁺ ([Xe] 4f¹⁴ 5d⁸ Vuông Phẳng) &amp; Pt⁴⁺ ([Xe] 4f¹⁴ 5d⁶ Bát Diện / PtO₂)
+                        </h3>
+                    </div>
+
+                    <div class="inline-flex flex-wrap rounded-2xl bg-slate-950 p-1.5 border border-slate-800 self-start gap-1">
+                        <button type="button" id="btnPtTab0"
+                            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold bg-sky-400 text-slate-950 transition-all cursor-pointer">
+                            Pt⁰ (5d⁹ 6s¹)
+                        </button>
+                        <button type="button" id="btnPtTab2"
+                            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-indigo-300 hover:text-white transition-all cursor-pointer">
+                            Pt²⁺ (5d⁸ Vuông phẳng)
+                        </button>
+                        <button type="button" id="btnPtTab4"
+                            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-amber-300 hover:text-white transition-all cursor-pointer">
+                            Pt⁴⁺ (5d⁶ Bát diện / PtO₂)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3 thẻ trạng thái oxi hóa hiển thị trực tiếp -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div id="ptCard0" class="p-4 rounded-2xl bg-slate-950/90 border-2 border-sky-400/70 transition-all space-y-1.5 cursor-pointer">
+                        <div class="flex items-center justify-between font-mono text-xs">
+                            <span class="text-sky-300 font-bold">Pt⁰ ([Xe] 4f¹⁴ 5d⁹ 6s¹)</span>
+                            <span class="text-slate-400">~21,45 g/cm³</span>
+                        </div>
+                        <div class="text-sm font-bold text-white">Kim Loại Bạch Kim Trơ &amp; Xúc Tác</div>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Phản xạ mạnh ánh sáng khả kiến và tăng lên cận hồng ngoại; hấp phụ/hoạt hóa tốt H₂, O₂ và CO trong pin nhiên liệu &amp; xử lý khí xả.
+                        </p>
+                    </div>
+
+                    <div id="ptCard2" class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 hover:border-indigo-400/50 transition-all space-y-1.5 cursor-pointer">
+                        <div class="flex items-center justify-between font-mono text-xs">
+                            <span class="text-indigo-300 font-bold">Pt²⁺ ([Xe] 4f¹⁴ 5d⁸)</span>
+                            <span class="text-slate-400">Vuông phẳng</span>
+                        </div>
+                        <div class="text-sm font-bold text-white">Phức Phối Trí Vuông Phẳng Đặc Trưng</div>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Cấu hình d⁸ ưu tiên hình học vuông phẳng; xuất hiện dải chuyển điện tích / hấp thụ đặc trưng ở vùng tử ngoại – xanh lam khi tạo phức phối trí.
+                        </p>
+                    </div>
+
+                    <div id="ptCard4" class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 hover:border-amber-400/50 transition-all space-y-1.5 cursor-pointer">
+                        <div class="flex items-center justify-between font-mono text-xs">
+                            <span class="text-amber-300 font-bold">Pt⁴⁺ ([Xe] 4f¹⁴ 5d⁶)</span>
+                            <span class="text-slate-400">Bát diện / PtO₂</span>
+                        </div>
+                        <div class="text-sm font-bold text-white">Phức Bát Diện &amp; Oxit PtO₂</div>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Hình học bát diện d⁶ bền vững trong các hợp chất như <span class="font-mono text-amber-300">PtO₂</span> và <span class="font-mono text-slate-200">[PtCl₆]²⁻</span>; hấp thụ mạnh vùng UV–xanh tím, giảm dần về vùng đỏ – NIR.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Cột mô tả chi tiết trạng thái đang chọn -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="flex items-center gap-3">
+                            <span id="ptStateSwatch" class="w-6 h-6 rounded-full bg-sky-400 shadow-[0_0_16px_rgba(56,189,248,0.85)] flex-shrink-0 transition-all"></span>
+                            <span id="ptStateBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/40 text-sky-200 font-mono text-xs font-bold">
+                                Pt⁰ ([Xe] 4f¹⁴ 5d⁹ 6s¹) • ~21,45 g/cm³
+                            </span>
+                        </div>
+
+                        <h4 id="ptStateTitle" class="text-xl font-bold text-white">
+                            Kim Loại Bạch Kim Pt⁰ — Phản Xạ Cao Khả Kiến &amp; Cận Hồng Ngoại
+                        </h4>
+
+                        <p id="ptStateDesc" class="text-sm text-slate-300 leading-relaxed">
+                            Ở trạng thái kim loại (<strong class="text-sky-300">Pt⁰</strong>), mật độ electron dẫn cao giúp bề mặt bạch kim phản xạ mạnh vùng khả kiến và tăng dần về phía cận hồng ngoại, đồng thời giữ độ bền oxi hóa vượt trội tới <strong class="font-mono text-amber-300">~1.768,3 °C</strong>.
+                        </p>
+
+                        <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-1.5 text-xs font-mono">
+                            <div class="text-slate-400">Đặc trưng quang phổ &amp; hóa học:</div>
+                            <div id="ptStateHighlight" class="text-sky-300 font-bold text-sm">Phản xạ kim loại cao vùng khả kiến – NIR • Trơ oxi hóa</div>
+                            <div id="ptStateNote" class="text-slate-400 font-sans pt-1">
+                                Bề mặt Pt⁰ sạch không tạo lớp oxit dày che phủ ở điều kiện thường, duy trì ánh bạc sáng ổn định.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Biểu đồ đáp ứng phổ / quang học vùng 200–800 nm hỗ trợ di chuột hover -->
+                    <div class="lg:col-span-7 rounded-2xl bg-slate-950 border border-slate-800 p-4 sm:p-5 space-y-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <div class="text-xs font-mono font-bold text-white">BIỂU ĐỒ ĐÁP ỨNG PHỔ &amp; QUANG HỌC TƯƠNG TÁC (200 – 800 nm)</div>
+                                <div id="ptSpecHoverReadout" class="text-[11px] font-mono text-sky-300 mt-0.5">
+                                    Di chuột qua biểu đồ (200–800 nm) để xem bước sóng, vùng phổ, hệ số đáp ứng &amp; giải thích
+                                </div>
+                            </div>
+                            <span id="ptSpecModeTag" class="px-2.5 py-1 rounded-lg bg-sky-500/15 border border-sky-400/35 text-sky-200 font-mono text-[11px] self-start sm:self-auto">
+                                Phổ quang học Pt⁰ (200–800 nm)
+                            </span>
+                        </div>
+                        <canvas id="ptSpectrumCanvas" class="w-full h-56 sm:h-64 block cursor-crosshair"></canvas>
+                        <div class="flex flex-wrap justify-between text-[11px] font-mono text-slate-400 pt-1">
+                            <span id="ptCurveLegend" class="text-sky-300 font-bold">● Đường liền: Hệ số phản xạ tương đối của Pt⁰ (5d⁹ 6s¹)</span>
+                            <span class="text-amber-300">● Di chuột qua dải 200–800 nm để xem chi tiết từng bước sóng</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. PHÒNG THÍ NGHIỆM TƯƠNG TÁC HAI CHẾ ĐỘ (#lab) -->
+        <section id="lab" class="scroll-mt-20">
+            <div class="rounded-3xl bg-gradient-to-br from-slate-900/95 via-slate-900/90 to-sky-950/30 glass-card border border-sky-500/35 p-6 sm:p-10 shadow-pt78-cat">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+                    <div class="max-w-3xl">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-950/90 border border-sky-400/40 text-sky-300 text-xs font-mono mb-2.5">
+                            <i data-lucide="flask-conical" class="w-3.5 h-3.5"></i> PHÒNG THÍ NGHIỆM TƯƠNG TÁC BẠCH KIM (Pt - 78)
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white">
+                            Xúc Tác &amp; Điện Hóa (PEM / TWE / CO–NOx) | Độ Bền Nhiệt &amp; Trơ Hóa Học (25 – 1.800 °C)
+                        </h2>
+                        <p class="text-slate-300 text-sm sm:text-base mt-1.5">
+                            Chuyển đổi giữa <strong class="text-sky-300">Chế độ 1: Xúc tác &amp; Điện hóa (PEM / TWE / CO–NOx)</strong> (chọn hệ phản ứng PEM, TWE hoặc CO–NOx, điều chỉnh tải lượng xúc tác Pt và nhiệt độ vận hành để quan sát hoạt tính và độ ổn định) và <strong class="text-amber-300">Chế độ 2: Độ bền nhiệt &amp; Trơ hóa học (25 – 1.800 °C)</strong> (so sánh Pt với Au và W/Ni trong không khí và nước cường thủy theo nhiệt độ).
+                        </p>
+                    </div>
+
+                    <!-- Bộ chuyển đổi 2 chế độ phòng thí nghiệm -->
+                    <div class="inline-flex flex-wrap rounded-2xl bg-slate-950 p-1.5 border border-slate-800 self-start gap-1">
+                        <button type="button" id="btnPtLabMode1"
+                            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold bg-sky-400 text-slate-950 shadow-pt78-cat transition-all cursor-pointer">
+                            Chế độ 1: Xúc tác &amp; Điện hóa (PEM/TWE/CO–NOx)
+                        </button>
+                        <button type="button" id="btnPtLabMode2"
+                            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold text-amber-300 hover:text-white transition-all cursor-pointer">
+                            Chế độ 2: Độ bền nhiệt &amp; Trơ hóa học (25–1.800 °C)
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-6 items-stretch">
+                    <!-- Cột điều khiển & thông số -->
+                    <div class="lg:col-span-5 flex flex-col justify-between space-y-5">
+
+                        <!-- Bảng điều khiển Chế độ 1: Xúc tác & Điện hóa (PEM / TWE / CO–NOx) -->
+                        <div id="ptCatPanel" class="bg-slate-950/90 p-5 rounded-2xl border border-sky-500/30 space-y-4">
+                            <div>
+                                <label for="ptSystemSelect" class="block text-sm font-semibold text-white mb-1.5">Chọn hệ xúc tác / điện hóa:</label>
+                                <select id="ptSystemSelect"
+                                    class="w-full p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-xs sm:text-sm font-mono focus:outline-none focus:border-sky-400">
+                                    <option value="pem">PEM — Pin nhiên liệu màng trao đổi proton (ORR / HOR)</option>
+                                    <option value="twe">TWE — Điện phân nước / tạo hydro &amp; oxi điện cực</option>
+                                    <option value="cox">CO–NOx — Xúc tác oxi hóa CO &amp; khử NOx khí thải</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between items-baseline mb-1.5">
+                                    <label for="ptLoadingSlider" class="text-sm font-semibold text-white">Tải lượng xúc tác Pt (0,05 – 1,00 mg/cm²):</label>
+                                    <span id="ptLoadingValue" class="text-lg font-mono font-extrabold text-sky-300">0,40 mg/cm²</span>
+                                </div>
+                                <input type="range" id="ptLoadingSlider" min="0.05" max="1.0" step="0.05" value="0.40"
+                                    class="w-full h-2.5 rounded-lg appearance-none cursor-pointer bg-gradient-to-r from-indigo-400 via-sky-400 to-amber-300 accent-white">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between items-baseline mb-1.5">
+                                    <label for="ptCatTempSlider" class="text-sm font-semibold text-white">Nhiệt độ vận hành (60 – 550 °C):</label>
+                                    <span id="ptCatTempValue" class="text-xl font-mono font-extrabold text-amber-300">180 °C</span>
+                                </div>
+                                <input type="range" id="ptCatTempSlider" min="60" max="550" step="10" value="180"
+                                    class="w-full h-2.5 rounded-lg appearance-none cursor-pointer bg-gradient-to-r from-sky-400 via-amber-400 to-rose-500 accent-white">
+                            </div>
+
+                            <div class="p-3.5 rounded-xl bg-sky-950/30 border border-sky-400/25 text-xs text-slate-300 space-y-1.5 font-mono">
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Hoạt tính chuyển hóa / dòng:</span>
+                                    <span id="ptCatActivityReadout" class="text-sky-300 font-bold">Cao (~84% hiệu suất tương đối)</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Độ ổn định điện cực / bề mặt:</span>
+                                    <span id="ptCatStabilityReadout" class="text-emerald-300 font-bold">Rất bền (Kháng ăn mòn điện hóa)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bảng điều khiển Chế độ 2: Độ bền nhiệt & Trơ hóa học (25 – 1.800 °C) -->
+                        <div id="ptThermalPanel" class="hidden bg-slate-950/90 p-5 rounded-2xl border border-amber-500/35 space-y-4">
+                            <div>
+                                <div class="flex justify-between items-baseline mb-1.5">
+                                    <label for="ptThermalTempSlider" class="text-sm font-semibold text-white">Nhiệt độ khảo sát (25 – 1.800 °C):</label>
+                                    <span id="ptThermalTempValue" class="text-xl font-mono font-extrabold text-amber-300">950 °C</span>
+                                </div>
+                                <input type="range" id="ptThermalTempSlider" min="25" max="1800" step="15" value="950"
+                                    class="w-full h-2.5 rounded-lg appearance-none cursor-pointer bg-gradient-to-r from-sky-400 via-amber-400 to-rose-500 accent-white">
+                            </div>
+
+                            <div>
+                                <label for="ptEnvSelect" class="block text-sm font-semibold text-white mb-1.5">Môi trường đối chiếu:</label>
+                                <select id="ptEnvSelect"
+                                    class="w-full p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-xs sm:text-sm font-mono focus:outline-none focus:border-amber-400">
+                                    <option value="air">Không khí (O₂ / N₂) — So sánh Pt, Au, W/Ni</option>
+                                    <option value="aqua_regia">Nước cường thủy (HCl + HNO₃) — Hòa tan Pt &amp; Au, trơ với nhiều kim loại khác</option>
+                                </select>
+                            </div>
+
+                            <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 text-xs space-y-1.5 font-mono">
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Trạng thái Pt (nóng chảy ~1.768,3 °C):</span>
+                                    <span id="ptPhaseReadout" class="text-sky-300 font-bold">Rắn bền vững (Chưa nóng chảy)</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">So sánh Au / W &amp; Ni / Cường thủy:</span>
+                                    <span id="ptCompareReadout" class="text-amber-300 font-bold">Pt bền nhiệt hơn Au (~1.064 °C) &amp; chống oxi hóa tốt</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ghi chú khoa học của chế độ hiện tại -->
+                        <div id="pt78LabNoteCard" class="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 text-xs text-slate-300 leading-relaxed">
+                            <strong class="text-sky-300">Xúc tác &amp; điện hóa PEM / TWE / CO–NOx:</strong> Bạch kim có năng lượng liên kết bề mặt cân bằng cho phản ứng khử oxi/oxi hóa hydro (PEM/TWE) và oxi hóa CO / xử lý khí thải (CO–NOx), đồng thời chống ăn mòn tốt trong môi trường điện hóa.
+                        </div>
+                    </div>
+
+                    <!-- Cột Canvas mô phỏng thí nghiệm -->
+                    <div class="lg:col-span-7 flex flex-col">
+                        <div class="relative flex-1 rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden min-h-[380px] sm:min-h-[430px]" id="pt78-lab-canvas-wrapper">
+                            <canvas id="pt78LabCanvas" class="w-full h-full block"></canvas>
+                            <div class="absolute bottom-3 left-3 right-3 flex flex-wrap justify-between items-center gap-2 pointer-events-none bg-slate-950/85 backdrop-blur-md px-3.5 py-2 rounded-xl border border-slate-800 text-[11px] font-mono">
+                                <span id="pt78LabLeftTag" class="text-sky-300">CHẾ ĐỘ 1: XÚC TÁC &amp; ĐIỆN HÓA (PEM / TWE / CO–NOx)</span>
+                                <span id="pt78LabRightTag" class="text-amber-300">TẢI LƯỢNG Pt, NHIỆT ĐỘ &amp; ĐỘ ỔN ĐỊNH</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. 4 THẺ ỨNG DỤNG & BÀI TRẮC NGHIỆM 3 CÂU HỎI (#applications) -->
+        <section id="applications" class="scroll-mt-20 space-y-16">
+            <!-- 4 thẻ ứng dụng tiêu biểu của Bạch kim -->
+            <div class="space-y-8">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white flex items-center gap-3">
+                        <span class="w-2 h-8 rounded-full bg-gradient-to-b from-sky-400 to-amber-400 shadow-pt78-cat"></span>
+                        4 Ứng Dụng Tiêu Biểu Của Bạch Kim (Pt - 78)
+                    </h2>
+                    <p class="text-slate-400 text-sm sm:text-base mt-1">
+                        Từ xử lý khí thải ô tô và pin nhiên liệu PEM đến dụng cụ thí nghiệm chịu nhiệt/trơ hóa học, y sinh/hóa dược (như cisplatin kiểm soát chặt trong y khoa) và trang sức/đầu tư kim loại quý.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="group rounded-2xl glass-card border border-slate-800 hover:border-sky-400/60 p-6 transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 mb-5">
+                            <i data-lucide="fuel" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">1. Xúc Tác Khí Xả &amp; Pin Nhiên Liệu PEM</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Bộ chuyển đổi xúc tác ô tô giảm phát thải CO, HC và NOx, cùng điện cực pin nhiên liệu màng trao đổi proton (<strong class="text-sky-300">PEM</strong>) và sản xuất hydro xanh.
+                        </p>
+                    </div>
+
+                    <div class="group rounded-2xl glass-card border border-slate-800 hover:border-amber-400/60 p-6 transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-400 mb-5">
+                            <i data-lucide="flame" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">2. Dụng Cụ Thí Nghiệm &amp; Điện Cực Trơ</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Chén nung, dây điện cực và cảm biến nhiệt độ cao nhờ điểm nóng chảy <strong class="font-mono text-amber-300">~1.768,3 °C</strong> và tính trơ hóa học vượt trội trong nhiều môi trường ăn mòn.
+                        </p>
+                    </div>
+
+                    <div class="group rounded-2xl glass-card border border-slate-800 hover:border-indigo-400/60 p-6 transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center text-indigo-400 mb-5">
+                            <i data-lucide="activity" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">3. Y Sinh, Phức Phối Trí &amp; Hóa Dược</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Các phức bạch kim vuông phẳng như <strong class="text-indigo-300">cisplatin</strong> được ứng dụng trong hóa trị liệu ung thư dưới kiểm soát y khoa nghiêm ngặt, kết hợp phân tích phối trí và NMR <span class="font-mono text-sky-300">¹⁹⁵Pt</span>.
+                        </p>
+                    </div>
+
+                    <div class="group rounded-2xl glass-card border border-slate-800 hover:border-sky-400/60 p-6 transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 mb-5">
+                            <i data-lucide="gem" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">4. Trang Sức &amp; Đầu Tư Kim Loại Quý</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Sắc trắng ánh bạc tự nhiên, mật độ cao (<strong class="font-mono text-sky-300">~21,45 g/cm³</strong>) và khả năng giữ chân đá quý chắc chắn giúp bạch kim được ưa chuộng trong trang sức cao cấp và tích trữ kim loại quý.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bài trắc nghiệm 3 câu hỏi tương tác về Bạch kim -->
+            <div class="rounded-3xl glass-card border border-slate-800 p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+                    <div>
+                        <span class="text-xs font-mono text-sky-400 uppercase tracking-wider">Trắc nghiệm tương tác</span>
+                        <h3 class="text-xl sm:text-2xl font-bold text-white mt-0.5">
+                            Bài Trắc Nghiệm 3 Câu Hỏi Về Nguyên Tố Bạch Kim (Pt - 78)
+                        </h3>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="px-4 py-2 rounded-xl bg-slate-950 border border-slate-800 font-mono text-sm">
+                            Điểm: <span id="pt78QuizScore" class="text-sky-400 font-bold">0 / 3</span>
+                        </div>
+                        <button type="button" id="resetPt78QuizBtn"
+                            class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-200 transition-colors cursor-pointer">
+                            Làm lại
+                        </button>
+                    </div>
+                </div>
+
+                <div id="pt78QuizContainer" class="grid grid-cols-1 lg:grid-cols-3 gap-6 pt-6">
+                    <!-- Câu hỏi được render bởi JavaScript -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER KHOA HỌC NGẮN GỌN BẰNG TIẾNG VIỆT -->
+    <footer class="relative z-10 border-t border-slate-800/90 bg-slate-950 mt-16 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-400 font-mono">
+            <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-sky-400 to-amber-400 animate-pulse"></span>
+                <span>Pt-78 · PLATINUM / BẠCH KIM (¹⁹⁵Pt ~33,83%) • XÚC TÁC ĐIỆN HÓA &amp; TRƠ HÓA HỌC</span>
+            </div>
+            <div class="text-slate-500 text-center sm:text-right">
+                Z = 78 • ~195,084 u • [Xe] 4f¹⁴ 5d⁹ 6s¹ • ~21,45 g/cm³ • Nóng chảy ~1.768,3 °C / Sôi ~3.825 °C
+            </div>
+        </div>
+    </footer>
+
+    <!-- MÃ JAVASCRIPT TƯƠNG TÁC -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+
+            // =========================================================================
+            // 1. THẺ Ô NGUYÊN TỐ TUẦN HOÀN TƯƠNG TÁC Pt - 78
+            // Chế độ A: Xúc tác & Điện hóa vs. Chế độ B: Đồng vị ¹⁹⁵Pt & Hóa trị
+            // =========================================================================
+            const pt78PeriodicCard = document.getElementById('pt78PeriodicCard');
+            const cardZ78 = document.getElementById('cardZ78');
+            const cardModeBadge78 = document.getElementById('cardModeBadge78');
+            const cardSymbolPt78 = document.getElementById('cardSymbolPt78');
+            const cardSub78 = document.getElementById('cardSub78');
+            const cardMeta78 = document.getElementById('cardMeta78');
+            let isCatCardMode = true;
+
+            function togglePt78CardMode() {
+                isCatCardMode = !isCatCardMode;
+                if (isCatCardMode) {
+                    pt78PeriodicCard.className = 'relative cursor-pointer select-none w-72 sm:w-80 p-6 rounded-3xl glass-card border-2 border-sky-400/65 shadow-pt78-cat transition-all duration-500 hover:scale-[1.02]';
+                    cardZ78.className = 'font-mono text-4xl font-extrabold text-sky-300 transition-colors';
+                    cardModeBadge78.className = 'inline-block px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-200 font-mono text-[11px] border border-sky-400/40 transition-all';
+                    cardModeBadge78.textContent = 'Chế độ A: Xúc tác & Điện hóa';
+                    cardSymbolPt78.className = 'text-8xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-sky-200 to-indigo-300 drop-shadow-[0_0_20px_rgba(56,189,248,0.65)] transition-all duration-500';
+                    cardSub78.className = 'text-xs font-mono text-sky-300 mt-1.5';
+                    cardSub78.textContent = 'Pt⁰ ([Xe] 4f¹⁴ 5d⁹ 6s¹) • ~21,45 g/cm³ • ~1.768,3 °C';
+                    cardMeta78.className = 'text-sky-300 font-bold text-sm';
+                    cardMeta78.textContent = 'ORR / HOR / CO–NOx';
+                } else {
+                    pt78PeriodicCard.className = 'relative cursor-pointer select-none w-72 sm:w-80 p-6 rounded-3xl glass-card border-2 border-amber-400/65 shadow-pt78-noble transition-all duration-500 hover:scale-[1.02]';
+                    cardZ78.className = 'font-mono text-4xl font-extrabold text-amber-300 transition-colors';
+                    cardModeBadge78.className = 'inline-block px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-200 font-mono text-[11px] border border-amber-400/40 transition-all';
+                    cardModeBadge78.textContent = 'Chế độ B: Đồng vị ¹⁹⁵Pt & Hóa trị';
+                    cardSymbolPt78.className = 'text-8xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-amber-200 to-sky-300 drop-shadow-[0_0_20px_rgba(245,158,11,0.65)] transition-all duration-500';
+                    cardSub78.className = 'text-xs font-mono text-amber-300 mt-1.5';
+                    cardSub78.textContent = '¹⁹⁵Pt (~33,83%, I = 1/2) • Pt²⁺ (d⁸) • Pt⁴⁺ (d⁶)';
+                    cardMeta78.className = 'text-amber-300 font-bold text-sm';
+                    cardMeta78.textContent = '¹⁹⁵Pt • Pt²⁺ / Pt⁴⁺';
+                }
+            }
+
+            pt78PeriodicCard.addEventListener('click', togglePt78CardMode);
+            pt78PeriodicCard.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    togglePt78CardMode();
+                }
+            });
+
+
+            // =========================================================================
+            // 2. MÔ HÌNH NGUYÊN TỬ ¹⁹⁵Pt TƯƠNG TÁC (78p + 117n, 6 LỚP VỎ K:2, L:8, M:18, N:32, O:17, P:1)
+            // =========================================================================
+            const atomCanvas = document.getElementById('pt78AtomCanvas');
+            const aCtx = atomCanvas.getContext('2d');
+            const atomWrapper = document.getElementById('pt78-atom-wrapper');
+
+            const pt78BurstBtn = document.getElementById('pt78BurstBtn');
+            const pt78PlayPauseBtn = document.getElementById('pt78PlayPauseBtn');
+            const pt78PlayPauseIcon = document.getElementById('pt78PlayPauseIcon');
+            const pt78PlayPauseText = document.getElementById('pt78PlayPauseText');
+            const pt78SpeedSlider = document.getElementById('pt78SpeedSlider');
+            const pt78SpeedValue = document.getElementById('pt78SpeedValue');
+            const togglePt78OrbitsBtn = document.getElementById('togglePt78OrbitsBtn');
+            const togglePt78OrbitsKnob = document.getElementById('togglePt78OrbitsKnob');
+            const togglePt78ValenceBtn = document.getElementById('togglePt78ValenceBtn');
+            const togglePt78ValenceKnob = document.getElementById('togglePt78ValenceKnob');
+            const togglePt783DBtn = document.getElementById('togglePt783DBtn');
+            const pt78ValenceHud = document.getElementById('pt78ValenceHud');
+            const pt78ShellDetail = document.getElementById('pt78ShellDetail');
+
+            let pt78AtomPlaying = true;
+            let pt78Speed = 1.0;
+            let showPt78Orbits = true;
+            let showPt78CatalysisValence = true;
+            let pt78Is3D = true;
+            let lastPt78AtomTs = 0;
+            let pt78SimTime = 0;
+            let highlightedPtShell = 'O';
+
+            // Phân bố electron Bạch kim (Z = 78): K:2, L:8, M:18, N:32 (4f14 đầy), O:17 (5d9 hóa trị), P:1 (6s1 hóa trị) = 78
+            const pt78Shells = [
+                { name: 'K', count: 2,  radiusRatio: 0.16, speed: 2.50, tiltY: 0.44, angle: 0.22 },
+                { name: 'L', count: 8,  radiusRatio: 0.30, speed: 2.00, tiltY: 0.44, angle: -0.30 },
+                { name: 'M', count: 18, radiusRatio: 0.45, speed: 1.60, tiltY: 0.44, angle: 0.42 },
+                { name: 'N', count: 32, radiusRatio: 0.61, speed: 1.25, tiltY: 0.44, angle: -0.20 },
+                { name: 'O', count: 17, radiusRatio: 0.77, speed: 0.98, tiltY: 0.44, angle: 0.34 },
+                { name: 'P', count: 1,  radiusRatio: 0.91, speed: 0.78, tiltY: 0.44, angle: -0.14 }
+            ];
+
+            const ptShellInfoMap = {
+                K: '<strong class="text-sky-300 font-mono">Lớp K (n=1 • 2 e⁻ — 1s²):</strong> Lớp vỏ sát hạt nhân ¹⁹⁵Pt (+78 proton) bão hòa đủ 2 electron.',
+                L: '<strong class="text-sky-300 font-mono">Lớp L (n=2 • 8 e⁻ — 2s² 2p⁶):</strong> Lớp vỏ bên trong bão hòa bền vững.',
+                M: '<strong class="text-sky-300 font-mono">Lớp M (n=3 • 18 e⁻ — 3s² 3p⁶ 3d¹⁰):</strong> Lớp vỏ đầy đủ 18 electron.',
+                N: '<strong class="text-indigo-300 font-mono">Lớp N (n=4 • 32 e⁻ — Phân lớp 4f¹⁴ bão hòa):</strong> Phân lớp 4f lấp đầy 14 electron; sự co lantanid góp phần tạo mật độ cao <span class="font-mono text-sky-300">~21,45 g/cm³</span>.',
+                O: '<strong class="text-sky-300 font-mono">Lớp O (n=5 • 17 e⁻ — 5s² 5p⁶ 5d⁹):</strong> Phân lớp <span class="font-mono text-sky-300">5d⁹</span> cùng electron <span class="font-mono text-amber-300">6s¹</span> ở lớp ngoài cùng tạo cấu trúc điện tử đặc trưng giúp Pt có hoạt tính xúc tác mạnh và dễ hình thành phức vuông phẳng <span class="font-mono text-indigo-300">Pt²⁺ (d⁸)</span> cũng như hợp chất <span class="font-mono text-amber-300">Pt⁴⁺ (d⁶)</span>.',
+                P: '<strong class="text-amber-300 font-mono">Lớp P (n=6 • 1 e⁻ — 6s¹ hóa trị):</strong> Electron lớp ngoài cùng tham gia liên kết kim loại và phản ứng bề mặt xúc tác.'
+            };
+
+            function syncPtShellButtons() {
+                document.querySelectorAll('.pt-shell-btn').forEach(btn => {
+                    const key = btn.getAttribute('data-pt-shell');
+                    const active = key === highlightedPtShell;
+                    if (key === 'N') {
+                        btn.className = active
+                            ? 'pt-shell-btn p-1.5 rounded-lg bg-indigo-950/90 border-2 border-indigo-300 transition-all cursor-pointer'
+                            : 'pt-shell-btn p-1.5 rounded-lg bg-indigo-950/60 border border-indigo-400/50 hover:border-indigo-300 transition-all cursor-pointer';
+                    } else if (key === 'O') {
+                        btn.className = active
+                            ? 'pt-shell-btn p-1.5 rounded-lg bg-sky-950/90 border-2 border-sky-300 transition-all cursor-pointer'
+                            : 'pt-shell-btn p-1.5 rounded-lg bg-sky-950/85 border border-sky-400/60 hover:border-sky-300 transition-all cursor-pointer';
+                    } else if (key === 'P') {
+                        btn.className = active
+                            ? 'pt-shell-btn p-1.5 rounded-lg bg-amber-950/90 border-2 border-amber-300 transition-all cursor-pointer'
+                            : 'pt-shell-btn p-1.5 rounded-lg bg-amber-950/60 border border-amber-400/50 hover:border-amber-300 transition-all cursor-pointer';
+                    } else {
+                        btn.className = active
+                            ? 'pt-shell-btn p-1.5 rounded-lg bg-slate-800 border-2 border-sky-400 transition-all cursor-pointer'
+                            : 'pt-shell-btn p-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-sky-400/60 transition-all cursor-pointer';
+                    }
+                });
+            }
+
+            document.querySelectorAll('.pt-shell-btn').forEach(btn => {
+                const key = btn.getAttribute('data-pt-shell');
+                btn.addEventListener('click', () => {
+                    highlightedPtShell = key;
+                    syncPtShellButtons();
+                    if (ptShellInfoMap[key]) {
+                        pt78ShellDetail.innerHTML = ptShellInfoMap[key];
+                    }
+                });
+            });
+
+            // Hạt nhân Pt-195: 78 proton + 117 neutron = 195 nucleon
+            const pt78Nucleons = [];
+            const totalPt78Nucleons = 195;
+            for (let i = 0; i < totalPt78Nucleons; i++) {
+                const phi = Math.acos(1 - 2 * (i + 0.5) / totalPt78Nucleons);
+                const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+                const rLayer = Math.cbrt((i + 1) / totalPt78Nucleons);
+                pt78Nucleons.push({
+                    x: Math.sin(phi) * Math.cos(theta) * rLayer,
+                    y: Math.sin(phi) * Math.sin(theta) * rLayer,
+                    z: Math.cos(phi) * rLayer,
+                    isProton: i < 78,
+                    phase: i * 0.67
+                });
+            }
+            for (let i = pt78Nucleons.length - 1; i > 0; i--) {
+                const j = (i * 78 + 29) % (i + 1);
+                const tmp = pt78Nucleons[i].isProton;
+                pt78Nucleons[i].isProton = pt78Nucleons[j].isProton;
+                pt78Nucleons[j].isProton = tmp;
+            }
+
+            const pt78Pulses = [];
+
+            function spawnCatalyticPhotonBurst(count = 18) {
+                const dpr = window.devicePixelRatio || 1;
+                const width = atomCanvas.width / dpr;
+                const height = atomCanvas.height / dpr;
+                const cx = width / 2;
+                const cy = height / 2;
+                const maxR = Math.min(width, height) * 0.45;
+                for (let k = 0; k < count; k++) {
+                    const ang = (k / count) * Math.PI * 2 + Math.random() * 0.25;
+                    pt78Pulses.push({
+                        x: cx + Math.cos(ang) * maxR * 0.85,
+                        y: cy + Math.sin(ang) * maxR * 0.85 * (pt78Is3D ? 0.44 : 1),
+                        vx: Math.cos(ang) * 165,
+                        vy: Math.sin(ang) * 165,
+                        angle: ang,
+                        life: 1.0,
+                        phase: k * 0.4,
+                        isAmber: k % 2 === 0
+                    });
+                }
+            }
+
+            pt78BurstBtn.addEventListener('click', () => spawnCatalyticPhotonBurst(18));
+
+            function resizePt78AtomCanvas() {
+                const rect = atomWrapper.getBoundingClientRect();
+                const dpr = window.devicePixelRatio || 1;
+                atomCanvas.width = rect.width * dpr;
+                atomCanvas.height = rect.height * dpr;
+                aCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            window.addEventListener('resize', resizePt78AtomCanvas);
+            resizePt78AtomCanvas();
+
+            pt78PlayPauseBtn.addEventListener('click', () => {
+                pt78AtomPlaying = !pt78AtomPlaying;
+                pt78PlayPauseIcon.setAttribute('data-lucide', pt78AtomPlaying ? 'pause' : 'play');
+                pt78PlayPauseText.textContent = pt78AtomPlaying ? 'Tạm dừng' : 'Tiếp tục';
+                if (window.lucide) window.lucide.createIcons();
+            });
+
+            pt78SpeedSlider.addEventListener('input', (e) => {
+                pt78Speed = parseFloat(e.target.value);
+                pt78SpeedValue.textContent = pt78Speed.toFixed(1) + 'x';
+            });
+
+            togglePt78OrbitsBtn.addEventListener('click', () => {
+                showPt78Orbits = !showPt78Orbits;
+                togglePt78OrbitsBtn.setAttribute('aria-pressed', showPt78Orbits);
+                togglePt78OrbitsBtn.classList.toggle('bg-sky-400', showPt78Orbits);
+                togglePt78OrbitsBtn.classList.toggle('bg-slate-700', !showPt78Orbits);
+                togglePt78OrbitsKnob.classList.toggle('translate-x-5', showPt78Orbits);
+                togglePt78OrbitsKnob.classList.toggle('translate-x-0', !showPt78Orbits);
+            });
+
+            togglePt78ValenceBtn.addEventListener('click', () => {
+                showPt78CatalysisValence = !showPt78CatalysisValence;
+                togglePt78ValenceBtn.setAttribute('aria-pressed', showPt78CatalysisValence);
+                togglePt78ValenceBtn.classList.toggle('bg-amber-400', showPt78CatalysisValence);
+                togglePt78ValenceBtn.classList.toggle('bg-slate-700', !showPt78CatalysisValence);
+                togglePt78ValenceKnob.classList.toggle('translate-x-5', showPt78CatalysisValence);
+                togglePt78ValenceKnob.classList.toggle('translate-x-0', !showPt78CatalysisValence);
+                pt78ValenceHud.textContent = showPt78CatalysisValence
+                    ? 'HÓA TRỊ 5d⁹ & 6s¹ (NGOÀI 4f¹⁴) • HIỆU ỨNG XÚC TÁC, PHOTON & HÓA TRỊ: BẬT'
+                    : 'HÓA TRỊ 5d⁹ & 6s¹ (NGOÀI 4f¹⁴) • HIỆU ỨNG XÚC TÁC, PHOTON & HÓA TRỊ: TẮT';
+                pt78ValenceHud.className = showPt78CatalysisValence ? 'text-amber-300' : 'text-slate-500';
+            });
+
+            togglePt783DBtn.addEventListener('click', () => {
+                pt78Is3D = !pt78Is3D;
+                togglePt783DBtn.textContent = pt78Is3D ? 'Phép chiếu: 3D' : 'Phép chiếu: 2D';
+            });
+
+            function renderPt78Atom(timestamp) {
+                if (!lastPt78AtomTs) lastPt78AtomTs = timestamp;
+                const dt = Math.min(0.05, (timestamp - lastPt78AtomTs) / 1000);
+                lastPt78AtomTs = timestamp;
+                if (pt78AtomPlaying) {
+                    pt78SimTime += dt * pt78Speed;
+                }
+
+                const dpr = window.devicePixelRatio || 1;
+                const width = atomCanvas.width / dpr;
+                const height = atomCanvas.height / dpr;
+                const cx = width / 2;
+                const cy = height / 2;
+                const maxR = Math.min(width, height) * 0.45;
+
+                aCtx.clearRect(0, 0, width, height);
+
+                if (showPt78CatalysisValence) {
+                    const pulse = 0.85 + 0.15 * Math.sin(timestamp * 0.0036);
+                    const aura = aCtx.createRadialGradient(cx, cy, 8, cx, cy, maxR * 0.96);
+                    aura.addColorStop(0, `rgba(56, 189, 248, ${0.18 * pulse})`);
+                    aura.addColorStop(0.58, `rgba(251, 191, 36, ${0.12 * pulse})`);
+                    aura.addColorStop(1, 'rgba(2, 6, 23, 0)');
+                    aCtx.fillStyle = aura;
+                    aCtx.fillRect(0, 0, width, height);
+
+                    if (pt78AtomPlaying && Math.random() < 0.09 * Math.min(2, pt78Speed)) {
+                        const ang = Math.random() * Math.PI * 2;
+                        pt78Pulses.push({
+                            x: cx + Math.cos(ang) * maxR * 0.86,
+                            y: cy + Math.sin(ang) * maxR * 0.86 * (pt78Is3D ? 0.44 : 1),
+                            vx: Math.cos(ang) * 140,
+                            vy: Math.sin(ang) * 140,
+                            angle: ang,
+                            life: 1.0,
+                            phase: 0,
+                            isAmber: Math.random() > 0.45
+                        });
+                    }
+                }
+
+                for (let i = pt78Pulses.length - 1; i >= 0; i--) {
+                    const p = pt78Pulses[i];
+                    if (pt78AtomPlaying) {
+                        p.x += p.vx * dt;
+                        p.y += p.vy * dt;
+                        p.life -= dt * 0.95;
+                        p.phase += dt * 22;
+                    }
+                    if (p.life <= 0) {
+                        pt78Pulses.splice(i, 1);
+                        continue;
+                    }
+
+                    aCtx.save();
+                    aCtx.translate(p.x, p.y);
+                    aCtx.rotate(p.angle);
+                    aCtx.beginPath();
+                    for (let wx = -12; wx <= 12; wx += 2) {
+                        const wy = Math.sin(wx * 0.45 - p.phase) * 3.5;
+                        if (wx === -12) aCtx.moveTo(wx, wy);
+                        else aCtx.lineTo(wx, wy);
+                    }
+                    aCtx.strokeStyle = p.isAmber
+                        ? `rgba(251, 191, 36, ${p.life})`
+                        : `rgba(56, 189, 248, ${p.life})`;
+                    aCtx.lineWidth = 2;
+                    aCtx.shadowBlur = 10;
+                    aCtx.shadowColor = p.isAmber ? '#fbbf24' : '#38bdf8';
+                    aCtx.stroke();
+                    aCtx.restore();
+                }
+
+                const drawList = [];
+
+                pt78Shells.forEach((shell, sIdx) => {
+                    const r = maxR * shell.radiusRatio;
+                    const tiltY = pt78Is3D ? shell.tiltY : 1.0;
+                    const rot = pt78Is3D ? shell.angle : 0;
+                    const isSelectedShell = shell.name === highlightedPtShell;
+
+                    if (showPt78Orbits) {
+                        aCtx.save();
+                        aCtx.translate(cx, cy);
+                        aCtx.rotate(rot);
+                        aCtx.scale(1, tiltY);
+                        aCtx.beginPath();
+                        aCtx.arc(0, 0, r, 0, Math.PI * 2);
+                        if (isSelectedShell) {
+                            aCtx.strokeStyle = 'rgba(251, 191, 36, 0.78)';
+                            aCtx.lineWidth = 2.4;
+                        } else if (sIdx === 4 || sIdx === 5) {
+                            aCtx.strokeStyle = 'rgba(56, 189, 248, 0.42)';
+                            aCtx.lineWidth = 1.6;
+                        } else if (sIdx === 3) {
+                            aCtx.strokeStyle = 'rgba(129, 140, 248, 0.32)';
+                            aCtx.lineWidth = 1.3;
+                        } else {
+                            aCtx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+                            aCtx.lineWidth = 1;
+                        }
+                        aCtx.stroke();
+                        aCtx.restore();
+                    }
+
+                    const dir = sIdx % 2 === 0 ? 1 : -1;
+                    for (let e = 0; e < shell.count; e++) {
+                        const baseAngle = (e / shell.count) * Math.PI * 2;
+                        const theta = baseAngle + pt78SimTime * shell.speed * dir;
+
+                        const lx = Math.cos(theta) * r;
+                        const ly = Math.sin(theta) * r * tiltY;
+                        const rx = lx * Math.cos(rot) - ly * Math.sin(rot);
+                        const ry = lx * Math.sin(rot) + ly * Math.cos(rot);
+                        const zDepth = pt78Is3D ? Math.sin(theta) * r : 4;
+
+                        // Làm nổi bật 5d9 (9 electron đầu lớp O), 6s1 (1 electron lớp P) và 4f14 (14 electron đầu lớp N)
+                        const is5d9 = sIdx === 4 && e < 9;
+                        const is6s1 = sIdx === 5;
+                        const is4f14 = sIdx === 3 && e < 14;
+
+                        drawList.push({
+                            type: 'electron',
+                            x: cx + rx,
+                            y: cy + ry,
+                            z: zDepth,
+                            is5d9,
+                            is6s1,
+                            is4f14,
+                            isSelectedShell
+                        });
+                    }
+                });
+
+                // Hạt nhân Pt-195 dao động nhiệt nhẹ tại tâm
+                const vibAmp = pt78AtomPlaying ? 1.1 : 0;
+                const nVibX = Math.sin(timestamp * 0.025) * vibAmp;
+                const nVibY = Math.cos(timestamp * 0.030) * vibAmp;
+                drawList.push({
+                    type: 'nucleus',
+                    x: cx + nVibX,
+                    y: cy + nVibY,
+                    z: 0,
+                    radius: Math.max(15, maxR * 0.095)
+                });
+
+                drawList.sort((a, b) => a.z - b.z);
+
+                drawList.forEach(item => {
+                    if (item.type === 'nucleus') {
+                        const nGlow = aCtx.createRadialGradient(item.x, item.y, 2, item.x, item.y, item.radius * 2.2);
+                        nGlow.addColorStop(0, 'rgba(56, 189, 248, 0.50)');
+                        nGlow.addColorStop(0.55, 'rgba(251, 191, 36, 0.22)');
+                        nGlow.addColorStop(1, 'rgba(2, 6, 23, 0)');
+                        aCtx.fillStyle = nGlow;
+                        aCtx.beginPath();
+                        aCtx.arc(item.x, item.y, item.radius * 2.2, 0, Math.PI * 2);
+                        aCtx.fill();
+
+                        const rotNuc = pt78SimTime * 0.5;
+                        const sortedNuc = pt78Nucleons.map(n => {
+                            const nx = n.x * Math.cos(rotNuc) - n.z * Math.sin(rotNuc);
+                            const nz = n.x * Math.sin(rotNuc) + n.z * Math.cos(rotNuc);
+                            return { ...n, rx: nx, rz: nz };
+                        }).sort((a, b) => a.rz - b.rz);
+
+                        sortedNuc.forEach(n => {
+                            const jx = Math.sin(timestamp * 0.02 + n.phase) * (vibAmp * 0.45);
+                            const jy = Math.cos(timestamp * 0.023 + n.phase) * (vibAmp * 0.45);
+                            const px = item.x + n.rx * item.radius + jx;
+                            const py = item.y + n.y * item.radius + jy;
+                            const pSize = Math.max(2.1, item.radius * 0.20);
+
+                            aCtx.beginPath();
+                            aCtx.arc(px, py, pSize, 0, Math.PI * 2);
+                            if (n.isProton) {
+                                aCtx.fillStyle = n.rz > 0 ? '#38bdf8' : '#0284c7';
+                            } else {
+                                aCtx.fillStyle = n.rz > 0 ? '#e2e8f0' : '#64748b';
+                            }
+                            aCtx.fill();
+                        });
+                    } else {
+                        const scale = pt78Is3D ? (1 + (item.z / maxR) * 0.20) : 1;
+                        const valenceActive = showPt78CatalysisValence && (item.is5d9 || item.is6s1);
+                        const highlight = valenceActive || (showPt78CatalysisValence && item.is4f14) || item.isSelectedShell;
+                        const eRad = Math.max(2.3, (valenceActive ? 4.8 : (highlight ? 3.8 : 2.9)) * scale);
+
+                        if (valenceActive) {
+                            aCtx.shadowBlur = 16;
+                            aCtx.shadowColor = item.is6s1 ? '#fbbf24' : '#38bdf8';
+                            aCtx.fillStyle = item.is6s1 ? '#fde68a' : '#bae6fd';
+                        } else if (highlight) {
+                            aCtx.shadowBlur = 10;
+                            aCtx.shadowColor = '#818cf8';
+                            aCtx.fillStyle = '#c7d2fe';
+                        } else {
+                            aCtx.shadowBlur = 5;
+                            aCtx.shadowColor = '#bae6fd';
+                            aCtx.fillStyle = '#e0f2fe';
+                        }
+
+                        aCtx.beginPath();
+                        aCtx.arc(item.x, item.y, eRad, 0, Math.PI * 2);
+                        aCtx.fill();
+                        aCtx.shadowBlur = 0;
+                    }
+                });
+
+                requestAnimationFrame(renderPt78Atom);
+            }
+            requestAnimationFrame(renderPt78Atom);
+
+
+            // =========================================================================
+            // 3. TAB & THẺ SO SÁNH ("Pt⁰ (5d⁹ 6s¹)", "Pt²⁺ (5d⁸ Vuông phẳng)", "Pt⁴⁺ (5d⁶ Bát diện / PtO₂)")
+            // & BIỂU ĐỒ ĐÁP ỨNG PHỔ / QUANG HỌC (200–800 nm)
+            // =========================================================================
+            const btnPtTab0 = document.getElementById('btnPtTab0');
+            const btnPtTab2 = document.getElementById('btnPtTab2');
+            const btnPtTab4 = document.getElementById('btnPtTab4');
+            const ptCard0 = document.getElementById('ptCard0');
+            const ptCard2 = document.getElementById('ptCard2');
+            const ptCard4 = document.getElementById('ptCard4');
+
+            const ptStateSwatch = document.getElementById('ptStateSwatch');
+            const ptStateBadge = document.getElementById('ptStateBadge');
+            const ptStateTitle = document.getElementById('ptStateTitle');
+            const ptStateDesc = document.getElementById('ptStateDesc');
+            const ptStateHighlight = document.getElementById('ptStateHighlight');
+            const ptStateNote = document.getElementById('ptStateNote');
+            const ptSpecHoverReadout = document.getElementById('ptSpecHoverReadout');
+            const ptSpecModeTag = document.getElementById('ptSpecModeTag');
+            const ptCurveLegend = document.getElementById('ptCurveLegend');
+            const ptSpecCanvas = document.getElementById('ptSpectrumCanvas');
+            const sCtx = ptSpecCanvas.getContext('2d');
+
+            let activePtTab = 'pt0'; // 'pt0' | 'pt2' | 'pt4'
+            let ptHoverWl = 520;
+
+            function syncPtTabsAndCards() {
+                btnPtTab0.className = activePtTab === 'pt0'
+                    ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold bg-sky-400 text-slate-950 transition-all cursor-pointer'
+                    : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-sky-300 hover:text-white transition-all cursor-pointer';
+
+                btnPtTab2.className = activePtTab === 'pt2'
+                    ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold bg-indigo-400 text-slate-950 transition-all cursor-pointer'
+                    : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-indigo-300 hover:text-white transition-all cursor-pointer';
+
+                btnPtTab4.className = activePtTab === 'pt4'
+                    ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold bg-amber-400 text-slate-950 transition-all cursor-pointer'
+                    : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-amber-300 hover:text-white transition-all cursor-pointer';
+
+                ptCard0.className = activePtTab === 'pt0'
+                    ? 'p-4 rounded-2xl bg-slate-950/90 border-2 border-sky-400 transition-all space-y-1.5 cursor-pointer'
+                    : 'p-4 rounded-2xl bg-slate-950/90 border border-slate-800 hover:border-sky-400/50 transition-all space-y-1.5 cursor-pointer';
+
+                ptCard2.className = activePtTab === 'pt2'
+                    ? 'p-4 rounded-2xl bg-slate-950/90 border-2 border-indigo-400 transition-all space-y-1.5 cursor-pointer'
+                    : 'p-4 rounded-2xl bg-slate-950/90 border border-slate-800 hover:border-indigo-400/50 transition-all space-y-1.5 cursor-pointer';
+
+                ptCard4.className = activePtTab === 'pt4'
+                    ? 'p-4 rounded-2xl bg-slate-950/90 border-2 border-amber-400 transition-all space-y-1.5 cursor-pointer'
+                    : 'p-4 rounded-2xl bg-slate-950/90 border border-slate-800 hover:border-amber-400/50 transition-all space-y-1.5 cursor-pointer';
+            }
+
+            function selectPtOxTab(mode) {
+                activePtTab = mode;
+                syncPtTabsAndCards();
+                if (mode === 'pt0') {
+                    ptStateSwatch.className = 'w-6 h-6 rounded-full bg-sky-400 shadow-[0_0_16px_rgba(56,189,248,0.85)] flex-shrink-0 transition-all';
+                    ptStateBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/40 text-sky-200 font-mono text-xs font-bold';
+                    ptStateBadge.textContent = 'Pt⁰ ([Xe] 4f¹⁴ 5d⁹ 6s¹) • ~21,45 g/cm³';
+                    ptStateTitle.textContent = 'Kim Loại Bạch Kim Pt⁰ — Phản Xạ Cao Khả Kiến & Cận Hồng Ngoại';
+                    ptStateDesc.innerHTML = 'Ở trạng thái kim loại (<strong class="text-sky-300">Pt⁰</strong>), mật độ electron dẫn cao giúp bề mặt bạch kim phản xạ mạnh vùng khả kiến và tăng dần về phía cận hồng ngoại, đồng thời giữ độ bền oxi hóa vượt trội tới <strong class="font-mono text-amber-300">~1.768,3 °C</strong>.';
+                    ptStateHighlight.textContent = 'Phản xạ kim loại cao vùng khả kiến – NIR • Trơ oxi hóa';
+                    ptStateNote.textContent = 'Bề mặt Pt⁰ sạch không tạo lớp oxit dày che phủ ở điều kiện thường, duy trì ánh bạc sáng ổn định.';
+                    ptSpecModeTag.textContent = 'Phổ quang học Pt⁰ (200–800 nm)';
+                    ptCurveLegend.textContent = '● Đường liền: Hệ số phản xạ tương đối của Pt⁰ (5d⁹ 6s¹)';
+                    ptCurveLegend.className = 'text-sky-300 font-bold';
+                } else if (mode === 'pt2') {
+                    ptStateSwatch.className = 'w-6 h-6 rounded-full bg-indigo-400 shadow-[0_0_16px_rgba(129,140,248,0.85)] flex-shrink-0 transition-all';
+                    ptStateBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-400/40 text-indigo-200 font-mono text-xs font-bold';
+                    ptStateBadge.textContent = 'Pt²⁺ ([Xe] 4f¹⁴ 5d⁸) • Phức vuông phẳng';
+                    ptStateTitle.textContent = 'Trạng Thái Pt²⁺ ([Xe] 4f¹⁴ 5d⁸) — Hình Học Vuông Phẳng Đặc Trưng';
+                    ptStateDesc.innerHTML = 'Ion <strong class="text-indigo-300">Pt²⁺</strong> có cấu hình <span class="font-mono text-white">5d⁸</span>, rất đặc trưng cho các phức phối trí <strong class="text-sky-300">vuông phẳng</strong>; đáp ứng quang phổ thể hiện hấp thụ mạnh ở vùng tử ngoại – xanh tím và tăng phản xạ/truyền về bước sóng dài hơn.';
+                    ptStateHighlight.textContent = 'Cấu hình d⁸ vuông phẳng • Hấp thụ UV–xanh lam • Phức phối trí';
+                    ptStateNote.textContent = 'Tách mức trường phối tử vuông phẳng của d⁸ tạo đặc trưng quang phổ rõ nét ở dải bước sóng ngắn.';
+                    ptSpecModeTag.textContent = 'Phổ quang học Pt²⁺ 5d⁸ (200–800 nm)';
+                    ptCurveLegend.textContent = '● Đường liền: Đáp ứng quang phổ tương đối của hệ Pt²⁺ (5d⁸)';
+                    ptCurveLegend.className = 'text-indigo-300 font-bold';
+                } else {
+                    ptStateSwatch.className = 'w-6 h-6 rounded-full bg-amber-400 shadow-[0_0_16px_rgba(251,191,36,0.85)] flex-shrink-0 transition-all';
+                    ptStateBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-200 font-mono text-xs font-bold';
+                    ptStateBadge.textContent = 'Pt⁴⁺ ([Xe] 4f¹⁴ 5d⁶) • Bát diện / PtO₂';
+                    ptStateTitle.textContent = 'Trạng Thái Pt⁴⁺ ([Xe] 4f¹⁴ 5d⁶) — Phức Bát Diện & Oxit PtO₂';
+                    ptStateDesc.innerHTML = 'Ở trạng thái <strong class="text-amber-300">Pt⁴⁺ (5d⁶)</strong>, các phức như <span class="font-mono text-amber-300">[PtCl₆]²⁻</span> và oxit <span class="font-mono text-sky-300">PtO₂</span> có hình học <strong class="text-white">bát diện</strong> bền vững, hấp thụ mạnh ở vùng UV–xanh tím và giảm dần hấp thụ sang vùng đỏ – cận hồng ngoại.';
+                    ptStateHighlight.textContent = 'Cấu hình d⁶ bát diện • Hấp thụ UV–xanh tím • Giảm dần sang NIR';
+                    ptStateNote.textContent = 'Chuyển dịch điện tích phối tử–kim loại (LMCT) tập trung ở vùng tử ngoại và xanh lam.';
+                    ptSpecModeTag.textContent = 'Phổ quang học Pt⁴⁺ 5d⁶ / PtO₂ (200–800 nm)';
+                    ptCurveLegend.textContent = '● Đường liền: Đáp ứng quang phổ tương đối của hệ Pt⁴⁺ (5d⁶ / PtO₂)';
+                    ptCurveLegend.className = 'text-amber-300 font-bold';
+                }
+                drawPtSpectrumChart();
+            }
+
+            btnPtTab0.addEventListener('click', () => selectPtOxTab('pt0'));
+            btnPtTab2.addEventListener('click', () => selectPtOxTab('pt2'));
+            btnPtTab4.addEventListener('click', () => selectPtOxTab('pt4'));
+            ptCard0.addEventListener('click', () => selectPtOxTab('pt0'));
+            ptCard2.addEventListener('click', () => selectPtOxTab('pt2'));
+            ptCard4.addEventListener('click', () => selectPtOxTab('pt4'));
+
+            function getPtColorBand(wl) {
+                if (wl < 380) return 'Tử ngoại (UV)';
+                if (wl < 450) return 'Tím / Chàm (Khả kiến)';
+                if (wl < 495) return 'Lam (Khả kiến)';
+                if (wl < 570) return 'Lục (Khả kiến)';
+                if (wl < 590) return 'Vàng (Khả kiến)';
+                if (wl < 620) return 'Cam (Khả kiến)';
+                if (wl <= 750) return 'Đỏ (Khả kiến)';
+                return 'Hồng ngoại gần (NIR)';
+            }
+
+            function getPtSpectralCurve(wl) {
+                const tNorm = (wl - 200) / 600;
+                if (activePtTab === 'pt0') {
+                    return Math.min(1, 0.54 + 0.40 * Math.pow(tNorm, 0.65));
+                } else if (activePtTab === 'pt2') {
+                    const edge = 1 / (1 + Math.exp(-(wl - 390) / 38));
+                    return Math.min(1, 0.24 + 0.56 * edge);
+                } else {
+                    const edge = 1 / (1 + Math.exp(-(wl - 430) / 42));
+                    return Math.min(1, 0.18 + 0.58 * edge);
+                }
+            }
+
+            function drawPtSpectrumChart() {
+                const dpr = window.devicePixelRatio || 1;
+                const rect = ptSpecCanvas.getBoundingClientRect();
+                const width = rect.width || ptSpecCanvas.parentElement.clientWidth - 32;
+                const height = rect.height || 240;
+                ptSpecCanvas.width = width * dpr;
+                ptSpecCanvas.height = height * dpr;
+                sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                sCtx.clearRect(0, 0, width, height);
+
+                const padL = 36;
+                const padR = 16;
+                const padT = 16;
+                const padB = 34;
+                const plotW = Math.max(40, width - padL - padR);
+                const plotH = Math.max(40, height - padT - padB);
+
+                const minWl = 200;
+                const maxWl = 800;
+                const spanWl = maxWl - minWl;
+
+                // Dải phổ 200–800 nm (UV -> Khả kiến 380–750 nm -> NIR)
+                const visGrad = sCtx.createLinearGradient(padL, 0, padL + plotW, 0);
+                visGrad.addColorStop(0.00, '#4f46e5');
+                visGrad.addColorStop(0.30, '#6366f1');
+                visGrad.addColorStop(0.42, '#38bdf8');
+                visGrad.addColorStop(0.60, '#10b981');
+                visGrad.addColorStop(0.75, '#f59e0b');
+                visGrad.addColorStop(0.90, '#ef4444');
+                visGrad.addColorStop(1.00, '#7f1d1d');
+
+                sCtx.fillStyle = visGrad;
+                sCtx.globalAlpha = 0.65;
+                sCtx.fillRect(padL, padT + plotH + 4, plotW, 7);
+                sCtx.globalAlpha = 1;
+
+                sCtx.font = '10px "JetBrains Mono", monospace';
+                sCtx.textAlign = 'center';
+                [200, 300, 380, 500, 620, 750, 800].forEach(wl => {
+                    const x = padL + ((wl - minWl) / spanWl) * plotW;
+                    sCtx.fillStyle = '#94a3b8';
+                    sCtx.fillText(`${wl}`, x, padT + plotH + 23);
+
+                    sCtx.beginPath();
+                    sCtx.moveTo(x, padT);
+                    sCtx.lineTo(x, padT + plotH);
+                    sCtx.strokeStyle = 'rgba(71, 85, 105, 0.22)';
+                    sCtx.stroke();
+                });
+
+                let strokeCol = '#38bdf8';
+                let fillCol = 'rgba(56, 189, 248, 0.18)';
+                if (activePtTab === 'pt2') {
+                    strokeCol = '#818cf8';
+                    fillCol = 'rgba(129, 140, 248, 0.18)';
+                } else if (activePtTab === 'pt4') {
+                    strokeCol = '#fbbf24';
+                    fillCol = 'rgba(251, 191, 36, 0.18)';
+                }
+
+                sCtx.beginPath();
+                sCtx.moveTo(padL, padT + plotH);
+                for (let px = 0; px <= plotW; px++) {
+                    const wl = minWl + (px / plotW) * spanWl;
+                    const y = padT + plotH * (1 - getPtSpectralCurve(wl));
+                    if (px === 0) sCtx.moveTo(padL + px, y);
+                    else sCtx.lineTo(padL + px, y);
+                }
+                sCtx.lineTo(padL + plotW, padT + plotH);
+                sCtx.closePath();
+                sCtx.fillStyle = fillCol;
+                sCtx.fill();
+
+                sCtx.beginPath();
+                for (let px = 0; px <= plotW; px++) {
+                    const wl = minWl + (px / plotW) * spanWl;
+                    const y = padT + plotH * (1 - getPtSpectralCurve(wl));
+                    if (px === 0) sCtx.moveTo(padL + px, y);
+                    else sCtx.lineTo(padL + px, y);
+                }
+                sCtx.strokeStyle = strokeCol;
+                sCtx.lineWidth = 2.5;
+                sCtx.stroke();
+
+                const hx = padL + ((ptHoverWl - minWl) / spanWl) * plotW;
+                const val = getPtSpectralCurve(ptHoverWl);
+                const hy = padT + plotH * (1 - val);
+
+                sCtx.strokeStyle = 'rgba(248, 250, 252, 0.35)';
+                sCtx.setLineDash([3, 3]);
+                sCtx.beginPath();
+                sCtx.moveTo(hx, padT);
+                sCtx.lineTo(hx, padT + plotH);
+                sCtx.stroke();
+                sCtx.setLineDash([]);
+
+                sCtx.beginPath();
+                sCtx.arc(hx, hy, 4.5, 0, Math.PI * 2);
+                sCtx.fillStyle = strokeCol;
+                sCtx.fill();
+
+                const band = getPtColorBand(ptHoverWl);
+                const metricLabel = activePtTab === 'pt0'
+                    ? 'Phản xạ Pt⁰'
+                    : (activePtTab === 'pt2' ? 'Đáp ứng Pt²⁺' : 'Đáp ứng Pt⁴⁺');
+
+                let explain = '';
+                if (activePtTab === 'pt0') {
+                    explain = 'Electron dẫn Pt⁰ phản xạ mạnh dải khả kiến và tăng lên cận hồng ngoại';
+                } else if (activePtTab === 'pt2') {
+                    explain = ptHoverWl < 410
+                        ? 'Hấp thụ mạnh vùng UV–xanh tím đặc trưng phức Pt²⁺ (5d⁸ vuông phẳng)'
+                        : 'Giảm hấp thụ hơn ở dải khả kiến dài – NIR';
+                } else {
+                    explain = ptHoverWl < 450
+                        ? 'Hấp thụ chuyển điện tích vùng UV–xanh lam của hệ Pt⁴⁺ (5d⁶ bát diện / PtO₂)'
+                        : 'Đáp ứng quang phổ tăng dần về vùng đỏ – cận hồng ngoại';
+                }
+
+                ptSpecHoverReadout.textContent =
+                    `${Math.round(ptHoverWl)} nm • ${band} • ${metricLabel}: ${Math.round(val * 100)}% • ${explain}`;
+            }
+
+            ptSpecCanvas.addEventListener('mousemove', (e) => {
+                const rect = ptSpecCanvas.getBoundingClientRect();
+                const padL = 36;
+                const padR = 16;
+                const plotW = Math.max(40, rect.width - padL - padR);
+                const relX = Math.min(1, Math.max(0, (e.clientX - rect.left - padL) / plotW));
+                ptHoverWl = 200 + relX * 600;
+                drawPtSpectrumChart();
+            });
+
+            ptSpecCanvas.addEventListener('mouseleave', () => {
+                ptHoverWl = activePtTab === 'pt4' ? 340 : (activePtTab === 'pt2' ? 380 : 620);
+                drawPtSpectrumChart();
+            });
+
+            window.addEventListener('resize', drawPtSpectrumChart);
+            drawPtSpectrumChart();
+
+
+            // =========================================================================
+            // 4. PHÒNG THÍ NGHIỆM (CHẾ ĐỘ 1: XÚC TÁC & ĐIỆN HÓA PEM/TWE/CO–NOx |
+            //    CHẾ ĐỘ 2: ĐỘ BỀN NHIỆT & TRƠ HÓA HỌC 25–1.800 °C)
+            // =========================================================================
+            const btnPtLabMode1 = document.getElementById('btnPtLabMode1');
+            const btnPtLabMode2 = document.getElementById('btnPtLabMode2');
+            const ptCatPanel = document.getElementById('ptCatPanel');
+            const ptThermalPanel = document.getElementById('ptThermalPanel');
+            const pt78LabNoteCard = document.getElementById('pt78LabNoteCard');
+            const pt78LabLeftTag = document.getElementById('pt78LabLeftTag');
+            const pt78LabRightTag = document.getElementById('pt78LabRightTag');
+
+            const ptSystemSelect = document.getElementById('ptSystemSelect');
+            const ptLoadingSlider = document.getElementById('ptLoadingSlider');
+            const ptLoadingValue = document.getElementById('ptLoadingValue');
+            const ptCatTempSlider = document.getElementById('ptCatTempSlider');
+            const ptCatTempValue = document.getElementById('ptCatTempValue');
+            const ptCatActivityReadout = document.getElementById('ptCatActivityReadout');
+            const ptCatStabilityReadout = document.getElementById('ptCatStabilityReadout');
+
+            const ptThermalTempSlider = document.getElementById('ptThermalTempSlider');
+            const ptThermalTempValue = document.getElementById('ptThermalTempValue');
+            const ptEnvSelect = document.getElementById('ptEnvSelect');
+            const ptPhaseReadout = document.getElementById('ptPhaseReadout');
+            const ptCompareReadout = document.getElementById('ptCompareReadout');
+
+            const pt78LabCanvas = document.getElementById('pt78LabCanvas');
+            const lCtx = pt78LabCanvas.getContext('2d');
+            const pt78LabWrapper = document.getElementById('pt78-lab-canvas-wrapper');
+
+            let currentPt78LabMode = 'catalysis'; // 'catalysis' | 'thermal'
+            let ptSystemKey = 'pem';               // 'pem' | 'twe' | 'cox'
+            let ptLoadingMg = 0.40;              // 0.05 .. 1.00 mg/cm2
+            let ptCatTempC = 180;                // 60 .. 550 °C
+            let ptThermalTempC = 950;            // 25 .. 1800 °C
+            let ptEnvKey = 'air';                // 'air' | 'aqua_regia'
+
+            function computePtCatalysisMetrics() {
+                const loadNorm = (ptLoadingMg - 0.05) / 0.95;
+                let optT = 95;
+                if (ptSystemKey === 'twe') optT = 140;
+                else if (ptSystemKey === 'cox') optT = 360;
+
+                const tempMatch = Math.max(0.35, 1 - Math.abs(ptCatTempC - optT) / 420);
+                const activityPct = Math.min(98, Math.max(22, Math.round((34 + 54 * Math.pow(loadNorm, 0.72)) * tempMatch + 8)));
+
+                let stabilityStr = 'Rất bền (Kháng ăn mòn điện hóa)';
+                if (ptCatTempC > 460 && ptSystemKey === 'pem') {
+                    stabilityStr = 'Cảnh báo nhiệt cao cho màng PEM';
+                } else if (loadNorm < 0.2) {
+                    stabilityStr = 'Khá (Tải lượng thấp, cần kiểm soát thiêu kết)';
+                }
+
+                return { activityPct, stabilityStr, loadNorm };
+            }
+
+            function computePtThermalMetrics() {
+                const melted = ptThermalTempC >= 1768.3;
+                const auMelted = ptThermalTempC >= 1064.2;
+
+                let phaseStr = 'Rắn bền vững (Chưa nóng chảy)';
+                if (melted) {
+                    phaseStr = 'Đạt/vượt điểm nóng chảy (~1.768,3 °C)';
+                } else if (ptThermalTempC >= 1400) {
+                    phaseStr = 'Rắn ở vùng nhiệt cực cao (< 1.768,3 °C)';
+                }
+
+                let compareStr = '';
+                if (ptEnvKey === 'air') {
+                    compareStr = auMelted
+                        ? 'Pt vẫn rắn (nóng chảy ~1.768,3 °C), trong khi Au (~1.064 °C) đã nóng chảy'
+                        : 'Pt bền nhiệt hơn Au (~1.064 °C) & chống oxi hóa bề mặt tốt';
+                } else {
+                    compareStr = 'Nước cường thủy (HCl + HNO₃) hòa tan được cả Pt và Au nhờ tạo phức clorua bền';
+                }
+
+                return { melted, auMelted, phaseStr, compareStr };
+            }
+
+            function updatePt78LabReadouts() {
+                ptLoadingValue.textContent = `${ptLoadingMg.toFixed(2).replace('.', ',')} mg/cm²`;
+                ptCatTempValue.textContent = `${ptCatTempC} °C`;
+
+                const cat = computePtCatalysisMetrics();
+                ptCatActivityReadout.textContent = `~${cat.activityPct}% hiệu suất tương đối`;
+                ptCatStabilityReadout.textContent = cat.stabilityStr;
+
+                ptThermalTempValue.textContent = `${ptThermalTempC.toLocaleString('vi-VN')} °C`;
+                const th = computePtThermalMetrics();
+                ptPhaseReadout.textContent = th.phaseStr;
+                ptCompareReadout.textContent = th.compareStr;
+            }
+
+            btnPtLabMode1.addEventListener('click', () => {
+                currentPt78LabMode = 'catalysis';
+                btnPtLabMode1.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold bg-sky-400 text-slate-950 shadow-pt78-cat transition-all cursor-pointer';
+                btnPtLabMode2.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold text-amber-300 hover:text-white transition-all cursor-pointer';
+                ptCatPanel.classList.remove('hidden');
+                ptThermalPanel.classList.add('hidden');
+                pt78LabNoteCard.innerHTML = '<strong class="text-sky-300">Xúc tác &amp; điện hóa PEM / TWE / CO–NOx:</strong> Bạch kim có năng lượng liên kết bề mặt cân bằng cho phản ứng khử oxi/oxi hóa hydro (PEM/TWE) và oxi hóa CO / xử lý khí thải (CO–NOx), đồng thời chống ăn mòn tốt trong môi trường điện hóa.';
+                pt78LabLeftTag.textContent = 'CHẾ ĐỘ 1: XÚC TÁC & ĐIỆN HÓA (PEM / TWE / CO–NOx)';
+                pt78LabLeftTag.className = 'text-sky-300';
+                pt78LabRightTag.textContent = 'TẢI LƯỢNG Pt, NHIỆT ĐỘ & ĐỘ ỔN ĐỊNH';
+            });
+
+            btnPtLabMode2.addEventListener('click', () => {
+                currentPt78LabMode = 'thermal';
+                btnPtLabMode2.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold bg-amber-400 text-slate-950 shadow-pt78-noble transition-all cursor-pointer';
+                btnPtLabMode1.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono font-bold text-sky-300 hover:text-white transition-all cursor-pointer';
+                ptThermalPanel.classList.remove('hidden');
+                ptCatPanel.classList.add('hidden');
+                pt78LabNoteCard.innerHTML = '<strong class="text-amber-300">Độ bền nhiệt &amp; trơ hóa học (25 – 1.800 °C):</strong> Bạch kim nóng chảy ở ~1.768,3 °C (cao hơn Au ~1.064 °C) và bền oxi hóa trong không khí, nhưng có thể bị hòa tan bởi nước cường thủy (HCl + HNO₃) nhờ phối trí tạo phức clorua.';
+                pt78LabLeftTag.textContent = 'CHẾ ĐỘ 2: ĐỘ BỀN NHIỆT & TRƠ HÓA HỌC (25–1.800 °C)';
+                pt78LabLeftTag.className = 'text-amber-300';
+                pt78LabRightTag.textContent = 'SO SÁNH Pt, Au, W/Ni & NƯỚC CƯỜNG THỦY';
+            });
+
+            ptSystemSelect.addEventListener('change', (e) => {
+                ptSystemKey = e.target.value;
+                updatePt78LabReadouts();
+            });
+
+            ptLoadingSlider.addEventListener('input', (e) => {
+                ptLoadingMg = parseFloat(e.target.value);
+                updatePt78LabReadouts();
+            });
+
+            ptCatTempSlider.addEventListener('input', (e) => {
+                ptCatTempC = parseInt(e.target.value, 10);
+                updatePt78LabReadouts();
+            });
+
+            ptThermalTempSlider.addEventListener('input', (e) => {
+                ptThermalTempC = parseInt(e.target.value, 10);
+                updatePt78LabReadouts();
+            });
+
+            ptEnvSelect.addEventListener('change', (e) => {
+                ptEnvKey = e.target.value;
+                updatePt78LabReadouts();
+            });
+
+            function resizePt78LabCanvas() {
+                const rect = pt78LabWrapper.getBoundingClientRect();
+                const dpr = window.devicePixelRatio || 1;
+                pt78LabCanvas.width = rect.width * dpr;
+                pt78LabCanvas.height = rect.height * dpr;
+                lCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            window.addEventListener('resize', resizePt78LabCanvas);
+            resizePt78LabCanvas();
+
+            function renderPt78Lab(timestamp) {
+                const dpr = window.devicePixelRatio || 1;
+                const width = pt78LabCanvas.width / dpr;
+                const height = pt78LabCanvas.height / dpr;
+                if (width === 0 || height === 0) {
+                    requestAnimationFrame(renderPt78Lab);
+                    return;
+                }
+
+                lCtx.clearRect(0, 0, width, height);
+
+                const padX = 24;
+                const topY = 26;
+                const boxW = Math.max(160, width - padX * 2);
+                const boxH = Math.max(130, height - 105);
+
+                if (currentPt78LabMode === 'catalysis') {
+                    const cat = computePtCatalysisMetrics();
+                    lCtx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+                    lCtx.strokeStyle = 'rgba(56, 189, 248, 0.42)';
+                    lCtx.lineWidth = 1.6;
+                    lCtx.beginPath();
+                    lCtx.roundRect(padX, topY, boxW, boxH, 14);
+                    lCtx.fill();
+                    lCtx.stroke();
+
+                    const surfY = topY + boxH * 0.68;
+                    const startX = padX + 24;
+                    const endX = padX + boxW - 24;
+
+                    lCtx.strokeStyle = 'rgba(148, 163, 184, 0.45)';
+                    lCtx.lineWidth = 3;
+                    lCtx.beginPath();
+                    lCtx.moveTo(startX, surfY);
+                    lCtx.lineTo(endX, surfY);
+                    lCtx.stroke();
+
+                    // Các tâm xúc tác Pt phân bố trên bề mặt điện cực/chất mang theo tải lượng
+                    const siteCount = Math.max(4, Math.min(12, Math.round(4 + cat.loadNorm * 8)));
+                    for (let s = 0; s < siteCount; s++) {
+                        const sx = startX + ((s + 0.5) / siteCount) * (endX - startX);
+                        lCtx.beginPath();
+                        lCtx.arc(sx, surfY, 5, 0, Math.PI * 2);
+                        lCtx.fillStyle = '#38bdf8';
+                        lCtx.fill();
+                    }
+
+                    // Dòng phản ứng điện hóa / xúc tác
+                    const speedFactor = 0.0011 + (cat.activityPct / 100) * 0.0022;
+                    const pCount = 9;
+                    for (let p = 0; p < pCount; p++) {
+                        const prog = ((timestamp * speedFactor + p * 0.14) % 1);
+                        const px = startX + prog * (endX - startX);
+                        const py = surfY - 14 - Math.sin(prog * Math.PI) * (boxH * 0.34);
+
+                        lCtx.beginPath();
+                        lCtx.arc(px, py, 3.6, 0, Math.PI * 2);
+                        lCtx.fillStyle = prog > 0.5 ? '#34d399' : '#fbbf24';
+                        lCtx.fill();
+                    }
+
+                    const sysLabel = ptSystemKey === 'pem' ? 'PEM' : (ptSystemKey === 'twe' ? 'TWE' : 'CO–NOx');
+                    lCtx.font = 'bold 11px "JetBrains Mono", monospace';
+                    lCtx.textAlign = 'left';
+                    lCtx.fillStyle = '#7dd3fc';
+                    lCtx.fillText(
+                        `HỆ ${sysLabel} • Pt ${ptLoadingMg.toFixed(2).replace('.', ',')} mg/cm² • T = ${ptCatTempC} °C • HOẠT TÍNH: ~${cat.activityPct}%`,
+                        padX,
+                        topY + boxH + 22
+                    );
+
+                    lCtx.fillStyle = '#fde68a';
+                    lCtx.fillText(
+                        `ĐỘ ỔN ĐỊNH: ${cat.stabilityStr.toUpperCase()}`,
+                        padX,
+                        topY + boxH + 38
+                    );
+                } else {
+                    const th = computePtThermalMetrics();
+                    lCtx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+                    lCtx.strokeStyle = 'rgba(251, 191, 36, 0.42)';
+                    lCtx.lineWidth = 1.6;
+                    lCtx.beginPath();
+                    lCtx.roundRect(padX, topY, boxW, boxH, 14);
+                    lCtx.fill();
+                    lCtx.stroke();
+
+                    // So sánh thang nhiệt độ tới 1.800 °C
+                    const maxScale = 1800;
+                    const innerX = padX + 20;
+                    const innerW = boxW - 40;
+
+                    const bars = [
+                        { label: `Nhiệt độ khảo sát hiện tại (${ptThermalTempC.toLocaleString('vi-VN')} °C)`, val: ptThermalTempC, col: '#fbbf24' },
+                        { label: 'Điểm nóng chảy Pt (~1.768,3 °C) — Trơ oxi hóa cao', val: 1768.3, col: '#38bdf8' },
+                        { label: 'Điểm nóng chảy Au đối chiếu (~1.064,2 °C)', val: 1064.2, col: '#818cf8' }
+                    ];
+
+                    bars.forEach((b, idx) => {
+                        const ly = topY + 20 + idx * 35;
+                        lCtx.font = '10px "JetBrains Mono", monospace';
+                        lCtx.textAlign = 'left';
+                        lCtx.fillStyle = '#cbd5e1';
+                        lCtx.fillText(b.label, innerX, ly);
+
+                        const barY = ly + 6;
+                        lCtx.fillStyle = 'rgba(30, 41, 59, 0.9)';
+                        lCtx.beginPath();
+                        lCtx.roundRect(innerX, barY, innerW, 11, 5);
+                        lCtx.fill();
+
+                        const fillW = Math.min(1, b.val / maxScale) * innerW;
+                        lCtx.fillStyle = b.col;
+                        lCtx.beginPath();
+                        lCtx.roundRect(innerX, barY, fillW, 11, 5);
+                        lCtx.fill();
+                    });
+
+                    lCtx.font = 'bold 11px "JetBrains Mono", monospace';
+                    lCtx.textAlign = 'left';
+                    lCtx.fillStyle = '#fde68a';
+                    lCtx.fillText(
+                        `TRẠNG THÁI Pt: ${th.phaseStr.toUpperCase()}`,
+                        padX,
+                        topY + boxH + 22
+                    );
+
+                    lCtx.fillStyle = '#7dd3fc';
+                    lCtx.fillText(
+                        `ĐỐI CHIẾU (${ptEnvKey === 'air' ? 'KHÔNG KHÍ' : 'NƯỚC CƯỜNG THỦY'}): ${th.compareStr.toUpperCase()}`,
+                        padX,
+                        topY + boxH + 38
+                    );
+                }
+
+                requestAnimationFrame(renderPt78Lab);
+            }
+
+            updatePt78LabReadouts();
+            requestAnimationFrame(renderPt78Lab);
+
+
+            // =========================================================================
+            // 5. BÀI TRẮC NGHIỆM 3 CÂU HỎI VỀ BẠCH KIM (Pt - 78)
+            // =========================================================================
+            const pt78QuizData = [
+                {
+                    question: '1. Bạch kim (Pt, Z = 78) có cấu hình electron, khối lượng riêng và nhiệt độ nóng chảy / sôi nào?',
+                    options: [
+                        'Cấu hình [Xe] 4f¹⁴ 5d⁹ 6s¹, khối lượng riêng ~21,45 g/cm³, nóng chảy ~1.768,3 °C và sôi ~3.825 °C',
+                        'Cấu hình [Ne] 3s² 3p⁶, là chất khí không màu ở điều kiện thường',
+                        'Cấu hình [Ar] 3d⁵ 4s², khối lượng riêng ~1,55 g/cm³ và nóng chảy ở 120 °C'
+                    ],
+                    correct: 0,
+                    explanation: 'Chính xác! Bạch kim (Z = 78, ~195,084 u, Nhóm 10 Chu kỳ 6) có cấu hình [Xe] 4f¹⁴ 5d⁹ 6s¹ (K:2, L:8, M:18, N:32, O:17, P:1), khối lượng riêng ~21,45 g/cm³, nóng chảy ~1.768,3 °C và sôi ~3.825 °C.'
+                },
+                {
+                    question: '2. Lịch sử ghi nhận và nghiên cứu bạch kim gắn với những mốc và nhân vật nào?',
+                    options: [
+                        'Ghi nhận *platina* từ Nam Mỹ giai đoạn 1735–1748 bởi Antonio de Ulloa và được Henrik Scheffer nghiên cứu xác nhận năm 1752',
+                        'Phát hiện năm 1995 tại Nhật Bản bằng máy gia tốc hạt nặng',
+                        'Chỉ được tổng hợp nhân tạo từ urani trong lò phản ứng hạt nhân'
+                    ],
+                    correct: 0,
+                    explanation: 'Đúng vậy! Antonio de Ulloa ghi nhận *platina* ở Nam Mỹ giai đoạn 1735–1748 và Henrik Scheffer nghiên cứu xác nhận tính chất riêng biệt của bạch kim vào năm 1752.'
+                },
+                {
+                    question: '3. Bạch kim và đồng vị ¹⁹⁵Pt được ứng dụng trong những lĩnh vực tiêu biểu nào?',
+                    options: [
+                        'Xúc tác khí xả & pin nhiên liệu PEM, dụng cụ/điện cực chịu nhiệt & trơ hóa học, phức phối trí / hóa dược (như cisplatin) & NMR ¹⁹⁵Pt, cùng trang sức & đầu tư kim loại quý',
+                        'Chỉ dùng làm chất tạo màu thực phẩm và phân đạm',
+                        'Chỉ dùng làm vật liệu cách điện có độ dẫn điện bằng 0'
+                    ],
+                    correct: 0,
+                    explanation: 'Tuyệt vời! Bạch kim đóng vai trò quan trọng trong xúc tác khí xả & pin nhiên liệu PEM, thiết bị chịu nhiệt/trơ hóa học, phức phối trí/hóa dược & NMR ¹⁹⁵Pt, cũng như trang sức và kim loại quý.'
+                }
+            ];
+
+            const pt78QuizContainer = document.getElementById('pt78QuizContainer');
+            const pt78QuizScore = document.getElementById('pt78QuizScore');
+            const resetPt78QuizBtn = document.getElementById('resetPt78QuizBtn');
+            let pt78QuizAnswers = [null, null, null];
+
+            function renderPt78Quiz() {
+                pt78QuizContainer.innerHTML = '';
+                let score = 0;
+                pt78QuizAnswers.forEach((ans, idx) => {
+                    if (ans === pt78QuizData[idx].correct) score++;
+                });
+                pt78QuizScore.textContent = `${score} / ${pt78QuizData.length}`;
+
+                pt78QuizData.forEach((q, qIdx) => {
+                    const card = document.createElement('div');
+                    card.className = 'p-5 rounded-2xl bg-slate-950/90 border border-slate-800 flex flex-col justify-between space-y-4';
+
+                    const title = document.createElement('h4');
+                    title.className = 'font-bold text-white text-sm sm:text-base leading-snug';
+                    title.textContent = q.question;
+                    card.appendChild(title);
+
+                    const optsBox = document.createElement('div');
+                    optsBox.className = 'space-y-2';
+
+                    q.options.forEach((optText, oIdx) => {
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        const chosen = pt78QuizAnswers[qIdx];
+                        const answered = chosen !== null;
+
+                        let cls = 'w-full text-left p-3 rounded-xl border text-xs sm:text-sm transition-all cursor-pointer ';
+                        if (!answered) {
+                            cls += 'bg-slate-900/90 border-slate-800 hover:border-sky-400/60 text-slate-200';
+                        } else if (oIdx === q.correct) {
+                            cls += 'bg-emerald-950/75 border-emerald-400 text-emerald-200 font-semibold';
+                        } else if (oIdx === chosen) {
+                            cls += 'bg-rose-950/75 border-rose-500 text-rose-200';
+                        } else {
+                            cls += 'bg-slate-900/40 border-slate-800/60 text-slate-500';
+                        }
+
+                        btn.className = cls;
+                        btn.textContent = optText;
+                        btn.disabled = answered;
+                        btn.addEventListener('click', () => {
+                            pt78QuizAnswers[qIdx] = oIdx;
+                            renderPt78Quiz();
+                        });
+                        optsBox.appendChild(btn);
+                    });
+
+                    card.appendChild(optsBox);
+
+                    const fb = document.createElement('div');
+                    if (pt78QuizAnswers[qIdx] !== null) {
+                        const ok = pt78QuizAnswers[qIdx] === q.correct;
+                        fb.className = `p-3 rounded-xl text-xs leading-relaxed ${
+                            ok
+                                ? 'bg-emerald-500/10 border border-emerald-500/30 text-emerald-300'
+                                : 'bg-rose-500/10 border border-rose-500/30 text-rose-300'
+                        }`;
+                        fb.innerHTML = `<strong>${ok ? 'Chính xác!' : 'Chưa đúng!'}</strong> ${q.explanation}`;
+                    } else {
+                        fb.className = 'text-[11px] font-mono text-slate-500';
+                        fb.textContent = 'Nhấp vào một đáp án để chấm điểm tự động và xem giải thích chi tiết.';
+                    }
+                    card.appendChild(fb);
+
+                    pt78QuizContainer.appendChild(card);
+                });
+            }
+
+            resetPt78QuizBtn.addEventListener('click', () => {
+                pt78QuizAnswers = [null, null, null];
+                renderPt78Quiz();
+            });
+
+            renderPt78Quiz();
+        });
+    </script>
+</body>
+</html>
